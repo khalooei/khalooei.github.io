@@ -78,7 +78,6 @@
       ctrlSampleRate: "Sampling rate",
       mfccSimTitle: "MFCC filterbank simulator",
       vadSimTitle: "VAD threshold simulator",
-      spkSimTitle: "Speaker distance simulator",
       flagshipTitle: "Flagship simulator: Spectrogram Studio",
       flagshipDesc:
         "Professional-level interactive STFT laboratory: compare scenarios, tune FFT/overlap/noise, inspect spectrogram evolution, and examine frame-wise spectrum with a movable playhead.",
@@ -104,15 +103,11 @@
       ctrlPreEmphasis: "Pre-emphasis",
       ctrlNoiseLevel: "Noise level",
       ctrlVadThreshold: "VAD threshold",
-      ctrlClusterGap: "Cluster gap",
-      ctrlVerifyThreshold: "Verification threshold",
       mfccNote: "Higher mel band count improves resolution but increases feature dimensionality.",
       aliasSafe: "No aliasing: sampling rate is above Nyquist.",
       aliasRisk: "Aliasing risk: sampling rate is too low for this signal frequency.",
       vadSpeech: "Frames classified as speech",
       vadSilence: "Frames classified as silence",
-      spkSame: "Likely same-speaker (distance below threshold).",
-      spkDiff: "Likely different-speaker (distance above threshold).",
       specSummary: "Frames: {frames} | Hop: {hop} samples | Dominant band index: {band}",
       relatedTitle: "Related sections",
       openLab: "Open simulator",
@@ -355,7 +350,6 @@
       ctrlSampleRate: "نرخ نمونه‌برداری",
       mfccSimTitle: "شبیه‌ساز MFCC Filterbank",
       vadSimTitle: "شبیه‌ساز آستانه VAD",
-      spkSimTitle: "شبیه‌ساز فاصله گوینده",
       flagshipTitle: "شبیه‌ساز پرچمدار: Spectrogram Studio",
       flagshipDesc:
         "لابراتوار تعاملی STFT در سطح حرفه‌ای: سناریوها را مقایسه کنید، FFT/overlap/noise را تنظیم کنید و تحول طیف‌نگار و طیف هر فریم را با playhead بررسی کنید.",
@@ -381,15 +375,11 @@
       ctrlPreEmphasis: "شدت Pre-emphasis",
       ctrlNoiseLevel: "سطح نویز",
       ctrlVadThreshold: "آستانه VAD",
-      ctrlClusterGap: "فاصله خوشه‌ها",
-      ctrlVerifyThreshold: "آستانه تصدیق",
       mfccNote: "افزایش تعداد باندهای Mel دقت فرکانسی را بالا می‌برد اما بعد ویژگی‌ها را بیشتر می‌کند.",
       aliasSafe: "بدون Aliasing: نرخ نمونه‌برداری بالاتر از حد نایکوئیست است.",
       aliasRisk: "خطر Aliasing: نرخ نمونه‌برداری برای این فرکانس سیگنال کافی نیست.",
       vadSpeech: "فریم‌های تشخیص‌داده‌شده به‌عنوان گفتار",
       vadSilence: "فریم‌های تشخیص‌داده‌شده به‌عنوان سکوت",
-      spkSame: "احتمالاً یک گوینده (فاصله کمتر از آستانه).",
-      spkDiff: "احتمالاً گوینده متفاوت (فاصله بیشتر از آستانه).",
       specSummary: "تعداد فریم: {frames} | Hop: {hop} نمونه | باند غالب: {band}",
       relatedTitle: "بخش‌های مرتبط",
       openLab: "باز کردن شبیه‌ساز",
@@ -611,7 +601,6 @@
       ctrlSampleRate: "معدل أخذ العينات",
       mfccSimTitle: "محاكي MFCC Filterbank",
       vadSimTitle: "محاكي عتبة VAD",
-      spkSimTitle: "محاكي مسافة المتحدث",
       flagshipTitle: "المحاكي الرئيسي: Spectrogram Studio",
       flagshipDesc:
         "مختبر STFT تفاعلي بمستوى متقدم: قارن السيناريوهات واضبط FFT/overlap/noise وافحص تطور المطياف وطيف كل إطار عبر playhead.",
@@ -637,15 +626,11 @@
       ctrlPreEmphasis: "شدة Pre-emphasis",
       ctrlNoiseLevel: "مستوى الضوضاء",
       ctrlVadThreshold: "عتبة VAD",
-      ctrlClusterGap: "فاصل العناقيد",
-      ctrlVerifyThreshold: "عتبة التحقق",
       mfccNote: "زيادة نطاقات Mel تحسن الدقة الطيفية لكنها ترفع أبعاد الخصائص.",
       aliasSafe: "لا يوجد aliasing: معدل أخذ العينات أعلى من حد Nyquist.",
       aliasRisk: "خطر aliasing: معدل أخذ العينات منخفض بالنسبة لتردد الإشارة.",
       vadSpeech: "إطارات مصنفة ككلام",
       vadSilence: "إطارات مصنفة كصمت",
-      spkSame: "غالباً نفس المتحدث (المسافة أقل من العتبة).",
-      spkDiff: "غالباً متحدث مختلف (المسافة أعلى من العتبة).",
       specSummary: "عدد الإطارات: {frames} | Hop: {hop} عينة | الحزمة الغالبة: {band}",
       relatedTitle: "محاور مرتبطة",
       openLab: "فتح المحاكي",
@@ -845,7 +830,6 @@
       ctrlSampleRate: "采样率",
       mfccSimTitle: "MFCC Filterbank 模拟器",
       vadSimTitle: "VAD 阈值模拟器",
-      spkSimTitle: "说话人距离模拟器",
       flagshipTitle: "旗舰模拟器：Spectrogram Studio",
       flagshipDesc:
         "专业级交互 STFT 实验室：切换场景、调节 FFT/overlap/noise，观察语谱图演化并用 playhead 检查任意帧频谱。",
@@ -871,15 +855,11 @@
       ctrlPreEmphasis: "Pre-emphasis 强度",
       ctrlNoiseLevel: "噪声水平",
       ctrlVadThreshold: "VAD 阈值",
-      ctrlClusterGap: "聚类间距",
-      ctrlVerifyThreshold: "验证阈值",
       mfccNote: "Mel 滤波器越多，频率分辨率越高，但特征维度也更高。",
       aliasSafe: "无混叠：采样率高于 Nyquist 条件。",
       aliasRisk: "存在混叠风险：采样率对当前信号频率不足。",
       vadSpeech: "判定为语音的帧",
       vadSilence: "判定为静音的帧",
-      spkSame: "更可能为同一说话人（距离低于阈值）。",
-      spkDiff: "更可能为不同说话人（距离高于阈值）。",
       specSummary: "帧数: {frames} | Hop: {hop} 样本 | 主导频带索引: {band}",
       relatedTitle: "关联章节",
       openLab: "打开模拟器",
@@ -1089,7 +1069,6 @@
       samplingSimTitle: t.samplingSimTitle,
       mfccSimTitle: t.mfccSimTitle,
       vadSimTitle: t.vadSimTitle,
-      spkSimTitle: t.spkSimTitle,
       flagshipTitle: t.flagshipTitle,
       flagshipDesc: t.flagshipDesc,
       ctrlScenario: t.ctrlScenario,
@@ -1119,8 +1098,6 @@
       ctrlPreEmphasis: t.ctrlPreEmphasis,
       ctrlNoiseLevel: t.ctrlNoiseLevel,
       ctrlVadThreshold: t.ctrlVadThreshold,
-      ctrlClusterGap: t.ctrlClusterGap,
-      ctrlVerifyThreshold: t.ctrlVerifyThreshold,
       mfccNote: t.mfccNote,
       openLab: t.openLab,
     };
@@ -1408,10 +1385,10 @@
     }
     if (subId.indexOf("speaker") >= 0) {
       return tr(
-        "شبیه‌سازی مرتبط: Speaker Distance Simulator",
-        "Related simulation: Speaker Distance Simulator",
-        "المحاكاة المرتبطة: Speaker Distance Simulator",
-        "关联模拟：Speaker Distance Simulator"
+        "شبیه‌سازی مرتبط: Speaker Verification Lab",
+        "Related simulation: Speaker Verification Lab",
+        "المحاكاة المرتبطة: Speaker Verification Lab",
+        "关联模拟：Speaker Verification Lab"
       );
     }
     return tr(
@@ -1462,7 +1439,6 @@
     initSamplingSim();
     initMfccSim();
     initVadSim();
-    initSpeakerSim();
     initDtwSim();
   }
 
@@ -1919,7 +1895,7 @@
 
   function refreshSimulatorText(t) {
     updateAliasNote(t);
-    var controls = ["vad-threshold", "spk-threshold", "spec-playhead"];
+    var controls = ["vad-threshold", "spec-playhead"];
     controls.forEach(function (id) {
       var el = byId(id);
       if (el) el.dispatchEvent(new Event("input"));
@@ -1999,57 +1975,6 @@
       note.style.color = "#cbd5e1";
     }
     [noiseEl, thEl].forEach(function (el) {
-      el.addEventListener("input", draw);
-    });
-    draw();
-  }
-
-  function initSpeakerSim() {
-    var gapEl = byId("spk-gap");
-    var thEl = byId("spk-threshold");
-    var canvas = byId("spk-canvas");
-    var note = byId("spk-note");
-    if (!gapEl || !thEl || !canvas || !note) return;
-    function draw() {
-      var lang = currentLangPack();
-      var gap = Number(gapEl.value);
-      var th = Number(thEl.value);
-      var ctx = canvas.getContext("2d");
-      var w = canvas.width;
-      var h = canvas.height;
-      var cx1 = w * 0.5 - gap * 2;
-      var cy1 = h * 0.52;
-      var cx2 = w * 0.5 + gap * 2;
-      var cy2 = h * 0.48;
-      ctx.clearRect(0, 0, w, h);
-
-      for (var i = 0; i < 26; i++) {
-        var a = (i / 26) * 2 * Math.PI;
-        ctx.fillStyle = "rgba(56,189,248,0.85)";
-        ctx.beginPath();
-        ctx.arc(cx1 + Math.cos(a) * (14 + (i % 5) * 2), cy1 + Math.sin(a) * (10 + (i % 4) * 2), 3, 0, 2 * Math.PI);
-        ctx.fill();
-        ctx.fillStyle = "rgba(167,139,250,0.85)";
-        ctx.beginPath();
-        ctx.arc(cx2 + Math.cos(a) * (14 + (i % 6) * 2), cy2 + Math.sin(a) * (10 + (i % 3) * 2), 3, 0, 2 * Math.PI);
-        ctx.fill();
-      }
-
-      var dx = cx1 - cx2;
-      var dy = cy1 - cy2;
-      var dist = Math.sqrt(dx * dx + dy * dy) / 4;
-      ctx.strokeStyle = "#f8fafc";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(cx1, cy1);
-      ctx.lineTo(cx2, cy2);
-      ctx.stroke();
-
-      var same = dist < th;
-      note.textContent = (same ? lang.spkSame : lang.spkDiff) + " d=" + dist.toFixed(1) + ", th=" + th.toFixed(1);
-      note.style.color = same ? "#34d399" : "#fda4af";
-    }
-    [gapEl, thEl].forEach(function (el) {
       el.addEventListener("input", draw);
     });
     draw();

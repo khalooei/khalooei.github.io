@@ -1,290 +1,374 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Core speech processing tasks with interactive demos." />
-    <title>Speech Tasks</title>
-    <link rel="stylesheet" href="assets/fonts/fonts.css" />
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <link rel="stylesheet" href="assets/css/speech-processing.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive speech processing exercises for ASR, KWS, VAD, synthesis, speaker verification, diarization, prosody, separation and enhancement.">
+    <meta name="theme-color" content="#132533">
+    <title>Speech Tasks Lab · Speech Processing Academy</title>
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/css/speech-labs.css?v=20261205">
+    <script defer src="assets/js/academy-common.js"></script>
+    <script type="module" src="assets/js/speech-tasks.js?v=20261205"></script>
   </head>
-  <body>
-    <header class="sp-global-header">
-      <div class="sp-global-inner">
-        <a class="sp-global-brand" href="index.html">Mohammad Khalooei</a>
-        <nav class="sp-global-nav" aria-label="Global">
-          <a href="index.html#spotlight" data-i18n="globalHighlights">Highlights</a>
-          <a href="index.html#research" data-i18n="globalResearch">Research</a>
-          <a href="index.html#teaching" data-i18n="globalTeaching">Teaching</a>
-          <a href="academy.html" data-i18n="globalAcademy">Academy</a>
+  <body class="st-page">
+    <header class="st-top">
+      <div class="st-shell">
+        <a class="st-brand" href="academy.html" dir="ltr">Speech <span>Processing Academy</span></a>
+        <nav aria-label="Academy">
+          <a href="academy.html" data-fa="آکادمی" data-ar="الأكاديمية" data-zh="学院">Academy</a>
+          <a href="speech-processing.html" data-fa="مقدماتی" data-ar="تمهيدي" data-zh="入门">Intro</a>
+          <a href="speech-processing-advanced.html" data-fa="پیشرفته" data-ar="متقدم" data-zh="进阶">Advanced</a>
         </nav>
-        <span class="sp-global-current" data-i18n="globalCurrentTasks">Academy / Speech Tasks</span>
-        <select id="academy-lang" class="sp-mini-lang" aria-label="Language">
-          <option value="en">English</option>
-          <option value="fa">فارسی</option>
-          <option value="ar">العربية</option>
-          <option value="zh">中文</option>
+        <select id="academy-lang" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="fa" lang="fa">فارسی</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="zh" lang="zh">中文</option>
         </select>
       </div>
     </header>
-
-    <header class="sp-header">
-      <a class="sp-back" href="academy.html" data-i18n="backAcademy">← Back to Academy</a>
-      <div class="sp-page-title-wrap">
-        <h1 data-i18n="tasksTitle">Speech Tasks</h1>
-        <p class="sp-page-subtitle" data-i18n="tasksSubtitle">Core application scenarios</p>
-      </div>
-      <nav class="sp-track-switch" aria-label="Track">
-        <a href="speech-processing.html" data-i18n="trackIntro">Intro</a>
-        <a href="speech-processing-advanced.html" data-i18n="trackAdvanced">Advanced</a>
-      </nav>
-    </header>
-
-    <section class="sp-hero card">
-      <img class="sp-hero-image" src="assets/img/domain-speech-tasks.svg" alt="Speech tasks overview" />
-      <p class="sp-kicker" data-i18n="tasksKicker">Applications</p>
-      <h2 data-i18n="tasksHero">From research concepts to real-world speech systems</h2>
-      <p class="sp-note" data-i18n="tasksHeroDesc"></p>
-      <div class="sp-cta-row">
-        <a class="btn btn-primary" href="#task-labs" data-i18n="tasksExplore">Explore interactive demos</a>
-        <a class="btn btn-secondary" href="speech-processing.html#labs-anchor" data-i18n="tasksIntroLab">Open intro simulators</a>
-      </div>
-    </section>
-
-    <nav class="sp-lab-links card">
-      <a href="speech-processing.html#labs-anchor" data-i18n="linkIntroLabs">Intro simulators</a>
-      <a href="speech-processing-advanced.html#adv-models" data-i18n="linkModels">Foundation models</a>
-      <a href="academy.html" data-i18n="globalAcademy">Academy hub</a>
-    </nav>
-
-    <nav class="sp-breadcrumb card" aria-label="Breadcrumb">
-      <span data-i18n="crumbHome">Home</span>
-      <span>/</span>
-      <span data-i18n="crumbAcademy">Academy</span>
-      <span>/</span>
-      <strong data-i18n="tasksTitle">Speech Tasks</strong>
-    </nav>
-
-    <section class="sp-overview card">
-      <h3 data-i18n="tasksOverview">Task map</h3>
-      <div class="sp-overview-grid">
-        <a class="sp-overview-btn" href="#task-asr">ASR</a>
-        <a class="sp-overview-btn" href="#task-tts">TTS</a>
-        <a class="sp-overview-btn" href="#task-sent">SER</a>
-        <a class="sp-overview-btn" href="#task-spk">SPK</a>
-        <a class="sp-overview-btn" href="#task-dia">DIA</a>
-        <a class="sp-overview-btn" href="#task-sep">SEP</a>
-      </div>
-    </section>
-
-    <main class="sp-lab card" id="task-labs">
-      <h3 style="margin-top: 0;" data-i18n="tasksHead">Key audio/speech tasks</h3>
-      <div class="sp-lab-grid">
-        <article class="sp-lab-card sp-task-card" id="task-asr">
-          <img class="sp-task-thumb" src="assets/img/domain-speech-intro.svg" alt="ASR visual" />
+    <main>
+      <section class="st-hero">
+        <div class="st-shell">
           <div>
-            <h4 data-i18n="sttTitle">Speech-to-Text (ASR)</h4>
-            <p class="sp-note" data-i18n="sttDesc"></p>
-            <canvas id="task-stt" width="960" height="170"></canvas>
+            <p class="st-kicker" data-fa="آزمایشگاه گفتار و صوت" data-ar="مختبر الكلام والصوت" data-zh="语音与音频实验室">Speech &amp; Audio Lab</p>
+            <h1 data-fa="وظایف پردازش گفتار" data-ar="مهام معالجة الكلام" data-zh="语音处理任务">Speech Tasks</h1>
+            <p class="st-lead" data-fa="به گفتار واقعی گوش کنید، ورودی آزمایش را تغییر دهید و ببینید هر وظیفه چه خروجی دارد و خطایش چگونه اندازه‌گیری می‌شود.">Listen to real speech, change the inputs and see what each task predicts and how its errors are measured.</p>
           </div>
-        </article>
-        <article class="sp-lab-card sp-task-card" id="task-tts">
-          <img class="sp-task-thumb" src="assets/img/domain-speech-advanced.svg" alt="TTS visual" />
-          <div>
-            <h4 data-i18n="ttsTitle">Text-to-Speech (TTS)</h4>
-            <p class="sp-note" data-i18n="ttsDesc"></p>
-            <canvas id="task-tts" width="960" height="170"></canvas>
+          <div class="st-paths">
+            <a href="aut-speech2026.html#progress"><span data-fa="درس پردازش گفتار امیرکبیر">Amirkabir speech processing course</span><span aria-hidden="true">↗</span></a>
+            <a href="speech-processing.html#labs-anchor"><span data-fa="شبیه‌سازهای سیگنال و صوت">Signal and audio simulators</span><span aria-hidden="true">↗</span></a>
           </div>
-        </article>
-        <article class="sp-lab-card sp-task-card" id="task-sent">
-          <img class="sp-task-thumb" src="assets/img/domain-trustworthy.svg" alt="Emotion visual" />
-          <div>
-            <h4 data-i18n="sentTitle">Speech Emotion Recognition</h4>
-            <p class="sp-note" data-i18n="sentDesc"></p>
-            <canvas id="task-sent" width="960" height="170"></canvas>
-          </div>
-        </article>
-        <article class="sp-lab-card sp-task-card" id="task-spk">
-          <img class="sp-task-thumb" src="assets/img/domain-speech-tasks.svg" alt="Speaker visual" />
-          <div>
-            <h4 data-i18n="spkTitle">Speaker Analysis</h4>
-            <p class="sp-note" data-i18n="spkDesc"></p>
-            <canvas id="task-spk" width="960" height="170"></canvas>
-          </div>
-        </article>
-        <article class="sp-lab-card sp-task-card" id="task-dia">
-          <img class="sp-task-thumb" src="assets/img/domain-timeseries.svg" alt="Diarization visual" />
-          <div>
-            <h4 data-i18n="diaTitle">Speaker Diarization</h4>
-            <p class="sp-note" data-i18n="diaDesc"></p>
-            <canvas id="task-dia" width="960" height="170"></canvas>
-          </div>
-        </article>
-        <article class="sp-lab-card sp-task-card" id="task-sep">
-          <img class="sp-task-thumb" src="assets/img/domain-vision.svg" alt="Separation visual" />
-          <div>
-            <h4 data-i18n="sepTitle">Speech Separation / Enhancement</h4>
-            <p class="sp-note" data-i18n="sepDesc"></p>
-            <canvas id="task-sep" width="960" height="170"></canvas>
-          </div>
-        </article>
+        </div>
+      </section>
+      <div class="st-shell st-workspace" id="task-labs">
+        <nav class="st-nav" aria-label="Speech tasks">
+          <h2 data-fa="انتخاب وظیفه" data-ar="اختر مهمة" data-zh="选择任务">Choose a task</h2>
+          <a href="#task-asr"><span class="st-abbr" dir="ltr">ASR</span><span data-fa="بازشناسی گفتار" data-ar="التفريغ النصي" data-zh="语音转写">Transcription</span></a>
+          <a href="#task-kws"><span class="st-abbr" dir="ltr">KWS</span><span data-fa="تشخیص کلیدواژه" data-ar="رصد الكلمات المفتاحية" data-zh="关键词检测">Keyword spotting</span></a>
+          <a href="#task-vad"><span class="st-abbr" dir="ltr">VAD</span><span data-fa="فعالیت گفتار" data-ar="النشاط الصوتي" data-zh="语音活动">Voice activity</span></a>
+          <a href="#task-tts"><span class="st-abbr" dir="ltr">TTS</span><span data-fa="تولید گفتار" data-ar="توليد الكلام" data-zh="语音合成">Synthesis</span></a>
+          <a href="#task-spk"><span class="st-abbr" dir="ltr">SV</span><span data-fa="تأیید گوینده" data-ar="التحقق من المتحدث" data-zh="说话人验证">Speaker verification</span></a>
+          <a href="#task-dia"><span class="st-abbr" dir="ltr">DIA</span><span data-fa="دیاریزیشن" data-ar="تقسيم المتحدثين" data-zh="说话人日志">Diarization</span></a>
+          <a href="#task-sent"><span class="st-abbr" dir="ltr">SER</span><span data-fa="نوا و احساس" data-ar="النبر والمشاعر" data-zh="韵律与情感">Prosody and emotion</span></a>
+          <a href="#task-sep"><span class="st-abbr" dir="ltr">SEP</span><span data-fa="جداسازی گفتار" data-ar="فصل الكلام" data-zh="语音分离">Separation</span></a>
+          <a href="#task-enh"><span class="st-abbr" dir="ltr">ENH</span><span data-fa="بهسازی گفتار" data-ar="تحسين الكلام" data-zh="语音增强">Enhancement</span></a>
+        </nav>
+        <div class="st-content">
+          <article class="st-card" id="task-asr" tabindex="-1" aria-labelledby="asr-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="asr-title" data-fa="بازشناسی خودکار گفتار" data-ar="التعرف الآلي على الكلام" data-zh="自动语音识别">Automatic speech recognition</h2>
+              <span class="st-abbr" dir="ltr">ASR</span>
+            </header>
+            <p class="st-desc" data-fa="یک نمونهٔ گفتار خوانده‌شده را بشنوید، رونویسی کنید و رونویسی را واژه‌به‌واژه با متن مرجع بسنجید.">Listen to read speech, write a transcript and score it against the reference one word at a time.</p>
+            <div class="st-lab">
+              <div class="st-form">
+                <label class="st-field"><span data-fa="نمونهٔ صوتی">Recording</span>
+                  <select id="asr-clip">
+                    <option value="2086-149220-0043" data-fa="۰۱ · گفتار خوانده‌شده">01 · Read speech</option>
+                    <option value="2277-149896-0003" data-fa="۰۲ · گفتار خوانده‌شده">02 · Read speech</option>
+                    <option value="7976-105575-0001" data-fa="۰۳ · گفتار خوانده‌شده">03 · Read speech</option>
+                  </select>
+                </label>
+                <audio id="asr-audio" controls preload="metadata"></audio>
+              </div>
+              <label class="st-field"><span data-fa="رونویسی شما">Your transcript</span>
+                <textarea id="asr-hypothesis" dir="ltr" lang="en" maxlength="1600" spellcheck="false"></textarea>
+              </label>
+              <div class="st-form">
+                <button id="asr-score" class="st-button primary" type="button" data-fa="محاسبهٔ خطا">Score transcript</button>
+                <button id="asr-example" class="st-button" type="button" data-fa="بارگذاری رونویسی تمرینی">Load practice transcript</button>
+              </div>
+              <div class="st-metrics" aria-live="polite">
+                <div><span data-fa="نرخ خطای واژه">Word error rate</span><strong id="asr-wer" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="جایگزینی">Substitutions</span><strong id="asr-sub" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="حذف">Deletions</span><strong id="asr-del" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="درج">Insertions</span><strong id="asr-ins" dir="ltr">—</strong>
+                </div>
+              </div>
+              <p id="asr-reference" class="st-help" lang="en" dir="ltr"></p>
+              <ol class="st-tokens" id="asr-alignment" dir="ltr"></ol>
+              <p class="st-status" id="asr-status" role="status"></p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="نرخ خطای واژه برابر مجموع جایگزینی، حذف و درج تقسیم بر شمار واژه‌های مرجع است. این تمرین حروف انگلیسی را کوچک می‌کند و نشانه‌گذاری را جز آپاستروف درون واژه حذف می‌کند. نرخ می‌تواند از ۱۰۰٪ بیشتر شود. رونویسی تمرینی عمداً چند خطا دارد.">WER = (substitutions + deletions + insertions) / number of reference words. This exercise lowercases and removes punctuation except apostrophes inside words. WER can exceed 100%. The practice transcript contains deliberately introduced errors.</p>
+              <p><a href="https://www.openslr.org/12/">LibriSpeech</a> · <a href="https://arxiv.org/abs/2212.04356">Whisper</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-kws" tabindex="-1" aria-labelledby="kws-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="kws-title" data-fa="تشخیص کلیدواژه" data-ar="رصد الكلمات المفتاحية" data-zh="关键词检测">Keyword spotting</h2>
+              <span class="st-abbr" dir="ltr">KWS</span>
+            </header>
+            <p class="st-desc" data-fa="یکی از هفت فرمان را از میکروفون، فایل یا نمونهٔ آماده تشخیص دهید. نزدیک‌ترین الگوها را ببینید و یک واژهٔ خارج از واژگان را هم امتحان کنید.">Recognize one of seven commands with a microphone or file, or start with a bundled sample. Inspect the nearest template matches and try an out-of-vocabulary word.</p>
+            <div class="st-lab">
+              <p class="st-commands" dir="ltr">up · down · left · right · khalooei · amirkabir · iran</p>
+              <div class="st-form"><a class="st-button primary" href="courses/aut-speech2026/kws/" data-fa="اجرای آزمایشگاه کلیدواژه ↗">Open the KWS lab ↗</a>
+                <a class="st-button" href="courses/aut-speech2026/kws/#assignment" data-fa="مینی‌تسک هفتهٔ ۸">Week 8 assignment</a>
+              </div>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="آزمایشگاه از صوت ۱۶ کیلوهرتز، MFCC و DTW استفاده می‌کند. بازیابی هر کلیدواژه و پذیرش اشتباه نمونه‌های منفی را با گویندگانی بسنجید که در تنظیم مدل حضور نداشته‌اند.">This lab uses 16 kHz audio, MFCC and DTW. Evaluate keyword recalls and false accepts on negative clips with speakers held out from tuning.</p>
+              <p><a href="https://arxiv.org/abs/1804.03209">Speech Commands</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-vad" tabindex="-1" aria-labelledby="vad-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="vad-title" data-fa="تشخیص فعالیت گفتار" data-ar="كشف النشاط الصوتي" data-zh="语音活动检测">Voice activity detection</h2>
+              <span class="st-abbr" dir="ltr">VAD</span>
+            </header>
+            <p class="st-desc" data-fa="آستانهٔ انرژی و نویز پس‌زمینه را تغییر دهید. به سیگنال آزمایشی گوش کنید و ببینید کدام فریم‌ها از آستانه می‌گذرند.">Change the energy threshold and the background noise. Listen to the test signal and see which time frames cross the threshold.</p>
+            <div class="st-lab">
+              <div class="st-form">
+                <label class="st-field"><span data-fa="آستانهٔ انرژی">Energy threshold</span><input id="vad-threshold" type="range" min="-65" max="-10" value="-37" step="1" dir="ltr"><output id="vad-threshold-value" for="vad-threshold" dir="ltr"></output>
+                </label>
+                <label class="st-field"><span data-fa="نویز پس‌زمینه">Background noise</span>
+                  <select id="vad-noise">
+                    <option value="clean" data-fa="بدون نویز">None</option>
+                    <option value="20" data-fa="۲۰ دسی‌بل SNR">20 dB SNR</option>
+                    <option value="10" data-fa="۱۰ دسی‌بل SNR">10 dB SNR</option>
+                    <option value="0" data-fa="صفر دسی‌بل SNR">0 dB SNR</option>
+                  </select>
+                </label>
+                <button id="vad-play" class="st-button primary" type="button" data-fa="پخش سیگنال آزمایش">Play test signal</button>
+              </div>
+              <canvas class="st-plot" id="vad-plot" width="700" height="160" aria-hidden="true">
+              </canvas>
+              <div class="st-metrics" aria-live="polite">
+                <div><span data-fa="دقت فریمی">Frame precision</span><strong id="vad-precision" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="بازیابی فریمی">Frame recall</span><strong id="vad-recall" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="امتیاز F1 فریمی">Frame F1</span><strong id="vad-f1" dir="ltr">—</strong>
+                </div>
+              </div>
+              <p class="st-help" data-fa="نوار بالا بازه‌های درج گفتار را نشان می‌دهد. ستون‌های پایین انرژی اندازه‌گیری‌شده‌اند. فریم‌های فیروزه‌ای از آستانه گذشته‌اند و نارنجی اختلاف با مرجع را نشان می‌دهد.">Top row: inserted utterance spans. Lower bars: measured energy. Teal frames pass the threshold; orange marks disagreement with the reference.</p><p class="st-status" id="vad-status" role="status"></p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="سیگنال از دو قطعهٔ LibriSpeech و فاصله‌های معلوم تشکیل شده است. امتیازدهی از بازه‌های درج قطعه با تفکیک ۲۰ میلی‌ثانیه استفاده می‌کند و مکث‌های درون هر قطعه نیز در مرجع آن آمده‌اند. آشکارساز از انرژی کوتاه‌مدت پس از حذف میانگین استفاده می‌کند.">The signal combines two LibriSpeech clips and known gaps. Scoring uses the inserted clip spans at 20 ms resolution, including natural pauses inside each clip. The detector uses short-time RMS with the mean removed.</p>
+              <p><a href="https://www.openslr.org/12/">LibriSpeech</a> · <a href="https://github.com/snakers4/silero-vad">Silero VAD</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-tts" tabindex="-1" aria-labelledby="tts-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="tts-title" data-fa="تبدیل متن به گفتار" data-ar="تحويل النص إلى كلام" data-zh="文本转语音">Text-to-speech</h2>
+              <span class="st-abbr" dir="ltr">TTS</span>
+            </header>
+            <p class="st-desc" data-fa="یک جمله را با صدای نصب‌شده در مرورگر بخوانید و همان جمله را با سرعت و زیر و بمی متفاوت مقایسه کنید.">Synthesize a sentence with an installed browser voice. Compare the same sentence at different speaking rates and pitch settings.</p>
+            <div class="st-lab">
+              <label class="st-field"><span data-fa="متن ورودی">Text to synthesize</span>
+                <textarea id="tts-text" dir="auto" maxlength="450">Speech processing connects acoustic signals with language.</textarea>
+              </label>
+              <div class="st-form">
+                <label class="st-field"><span data-fa="صدای نصب‌شده">Installed voice</span>
+                  <select id="tts-voice">
+                  </select>
+                </label>
+                <label class="st-field"><span data-fa="سرعت">Rate</span><input id="tts-rate" type="range" min=".6" max="1.6" value="1" step=".1" dir="ltr"><output id="tts-rate-value" for="tts-rate" dir="ltr"></output>
+                </label>
+                <label class="st-field"><span data-fa="تنظیم زیر و بمی">Pitch setting</span><input id="tts-pitch" type="range" min=".6" max="1.5" value="1" step=".1" dir="ltr"><output id="tts-pitch-value" for="tts-pitch" dir="ltr"></output>
+                </label>
+              </div>
+              <div class="st-form">
+                <button id="tts-speak" class="st-button primary" type="button" data-fa="خواندن متن">Speak</button>
+                <button id="tts-stop" class="st-button" type="button" data-fa="توقف">Stop</button>
+              </div>
+              <div class="st-tts-demo">
+                <label class="st-field"><span data-fa="نمونهٔ سنتز آماده">Bundled synthesis example</span>
+                  <select id="tts-demo">
+                    <option value="en" lang="en">English</option><option value="fa" lang="fa">فارسی</option>
+                  </select>
+                </label>
+                <audio id="tts-demo-audio" controls preload="metadata"></audio>
+              </div>
+              <p class="st-status" id="tts-status" role="status"></p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="برای متن دلخواه، مرورگر از موتور گفتار نصب‌شده روی دستگاه استفاده می‌کند. نمونهٔ آماده را eSpeak NG تولید کرده است. زبان‌ها به سیستم‌عامل بستگی دارند. سرعت و زیر و بمی تنظیم‌های نسبی‌اند. لغزندهٔ زیر و بمی اندازه‌گیری بر حسب هرتز نیست.">For arbitrary text, the browser uses its locally installed speech engine. The bundled audio was synthesized with eSpeak NG. Supported languages depend on your operating system. Rate and pitch settings are relative controls; the pitch slider is not a measurement in hertz.</p>
+              <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis">Web Speech API</a> · <a href="https://arxiv.org/abs/2106.06103">VITS</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-spk" tabindex="-1" aria-labelledby="spk-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="spk-title" data-fa="تأیید گوینده" data-ar="التحقق من المتحدث" data-zh="说话人验证">Speaker verification</h2>
+              <span class="st-abbr" dir="ltr">SV</span>
+            </header>
+            <p class="st-desc" data-fa="دو ضبط واقعی را با مدل ازپیش‌آموزش‌دیدهٔ گوینده مقایسه کنید. زوج‌های دارای برچسب یا ضبط‌های خودتان را امتحان کنید و اثر آستانه را بر خطاهای گویندگان آزمون ببینید.">Compare two real recordings with a pretrained speaker model. Switch between known pairs and your own recordings, then inspect how the decision threshold changes errors on held-out speakers.</p>
+            <div class="st-lab">
+              <div class="st-form"><a class="st-button primary" href="speech-processing.html#spk-sim-anchor" data-fa="اجرای آزمایشگاه تأیید گوینده ↗">Open the speaker verification lab ↗</a>
+              </div>
+              <p class="st-help" data-fa="WeSpeaker ResNet34-LM · شباهت کسینوسی · نرخ پذیرش و رد اشتباه">WeSpeaker ResNet34-LM · cosine similarity · false accept and false reject rates</p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="تأیید گوینده می‌سنجد آیا دو ضبط از فرض یک گوینده پشتیبانی می‌کنند. شناسایی گوینده در میان افراد ثبت‌شده جست‌وجو می‌کند. برای ارزیابی کاربرد، آستانه را جدا از گویندگان آزمون نهایی تنظیم کنید.">A verification system answers whether two recordings support the same-speaker hypothesis. An identification system instead searches an enrolled set. To evaluate an application, calibrate the threshold separately from the speakers used for final testing.</p>
+              <p><a href="https://arxiv.org/abs/2210.17016">WeSpeaker</a> · <a href="https://arxiv.org/abs/2005.07143">ECAPA-TDNN</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-dia" tabindex="-1" aria-labelledby="dia-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="dia-title" data-fa="دیاریزیشن گوینده" data-ar="تقسيم الكلام حسب المتحدث" data-zh="说话人日志">Speaker diarization</h2>
+              <span class="st-abbr" dir="ltr">DIA</span>
+            </header>
+            <p class="st-desc" data-fa="ترکیب کوتاه صدای دو گوینده را بشنوید، برچسب‌های پیش‌بینی را تغییر دهید و خطاها را بسنجید. در یکی از بازه‌ها دو گوینده هم‌زمان حرف می‌زنند.">Listen to a short mix of two readers, then edit the predicted speaker labels and measure the errors. One interval contains overlapping speech.</p>
+            <div class="st-lab">
+              <div class="st-form">
+                <button id="dia-play" class="st-button primary" type="button" data-fa="پخش ترکیب گفتار">Play conversation mix</button>
+                <button id="dia-reference" class="st-button" type="button" data-fa="استفاده از برچسب مرجع">Use reference labels</button>
+                <button id="dia-example" class="st-button" type="button" data-fa="بازنشانی برچسب تمرینی">Reset practice labels</button>
+              </div>
+              <p class="st-diar-legend" id="dia-axis" dir="ltr"></p>
+              <div class="st-timeline" id="dia-timeline" dir="ltr">
+              </div>
+              <div class="st-form" id="dia-controls">
+              </div>
+              <div class="st-metrics" aria-live="polite">
+                <div><span data-fa="نرخ خطای دیاریزیشن">Diarization error rate</span><strong id="dia-der" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="زمان گویندهٔ ازدست‌رفته">Missed speaker time</span><strong id="dia-miss" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="زمان هشدار کاذب">False alarm time</span><strong id="dia-fa" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="زمان اشتباه گوینده">Speaker confusion</span><strong id="dia-conf" dir="ltr">—</strong>
+                </div>
+              </div>
+              <p class="st-help" data-fa="دکمه‌های خط زمانی هر بازه را پخش می‌کنند. فهرست‌ها برچسب‌های پیش‌بینی شما هستند. A + B یعنی هر دو گوینده فعال‌اند.">The timeline buttons play each interval. The drop-downs are your predicted labels. A + B means both speakers are active.</p><p class="st-status" id="dia-status" role="status"></p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="DER مجموع زمان گویندهٔ ازدست‌رفته، هشدار کاذب و اشتباه گوینده را بر کل زمان مرجع گویندگان تقسیم می‌کند. هم‌پوشانی برای هر دو گوینده شمرده می‌شود. در این تمرین مرز بازه‌ها از ساخت ترکیب گرفته شده، نام گویندگان A/B ثابت است و حاشیهٔ زمانی اعمال نمی‌شود.">DER divides the sum of missed speaker time, false-alarm time and speaker-confusion time by total reference speaker time. Overlap counts for both speakers. This exercise uses the constructed interval boundaries, fixed speaker labels A/B and no boundary collar.</p>
+              <p><a href="https://arxiv.org/abs/2101.09624">Diarization review</a> · <a href="https://pyannote.github.io/pyannote-metrics/">pyannote.metrics</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-sent" tabindex="-1" aria-labelledby="sent-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="sent-title" data-fa="نوای گفتار و بازشناسی احساس" data-ar="النبر والتعرف على المشاعر" data-zh="韵律与情感识别">Prosody and emotion recognition</h2>
+              <span class="st-abbr" dir="ltr">SER</span>
+            </header>
+            <p class="st-desc" data-fa="یک گفتهٔ واقعی را بشنوید و سرعت و بهرهٔ آن را تغییر دهید. تغییر اندازه‌گیری‌شده در زیر و بمی، مدت و سطح صدا را با چیزی که می‌شنوید مقایسه کنید.">Listen to a real utterance and alter its speed and gain. Compare measurable changes in pitch, duration and level with what you hear.</p>
+            <div class="st-lab">
+              <div class="st-form">
+                <label class="st-field"><span data-fa="سرعت خوانش">Playback speed</span><input id="ser-speed" type="range" min=".75" max="1.35" value="1" step=".05" dir="ltr"><output id="ser-speed-value" for="ser-speed" dir="ltr"></output>
+                </label>
+                <label class="st-field"><span data-fa="بهره">Gain</span><input id="ser-gain" type="range" min="-15" max="0" value="0" step="1" dir="ltr"><output id="ser-gain-value" for="ser-gain" dir="ltr"></output>
+                </label>
+                <button id="ser-play" class="st-button primary" type="button" data-fa="پخش صدای اصلی">Play original</button>
+                <button id="ser-altered" class="st-button" type="button" data-fa="پخش صدای تغییر‌یافته">Play modified</button>
+              </div>
+              <div class="st-metrics" aria-live="polite">
+                <div><span data-fa="میانهٔ بسامد پایه · اصلی ← تغییریافته">Median F0 · original → modified</span><strong id="ser-f0" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="مدت · اصلی ← تغییریافته">Duration · original → modified</span><strong id="ser-duration" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="سطح مؤثر · اصلی ← تغییریافته">RMS level · original → modified</span><strong id="ser-level" dir="ltr">—</strong>
+                </div>
+              </div>
+              <p class="st-help" data-fa="بازنمونه‌گیری برای تغییر سرعت، مدت و زیر و بمی را هم‌زمان تغییر می‌دهد. کنترل بهره سطح صدا را تغییر می‌دهد.">Playback-rate resampling changes duration and pitch together. The gain control changes level.</p><p class="st-status" id="ser-status" role="status"></p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="نوای گفتار شامل زیر و بمی، زمان‌بندی و بلندی صداست. این نشانه‌ها با گوینده، بافت و سبک صحبت تغییر می‌کنند. این آزمایش ویژگی‌های صوتی را اندازه می‌گیرد. دسته‌بندی احساس به پیکرهٔ برچسب‌دار و ارزیابی روی گویندگان مستقل نیاز دارد.">Prosody includes pitch, timing and loudness. These cues can vary with speaker, context and speaking style. This experiment measures acoustics; emotion classification would require an annotated corpus and evaluation on held-out speakers.</p>
+              <p><a href="https://arxiv.org/abs/2312.15185">emotion2vec</a> · <a href="https://doi.org/10.5281/zenodo.1188976">RAVDESS</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-sep" tabindex="-1" aria-labelledby="sep-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="sep-title" data-fa="جداسازی گفتار" data-ar="فصل الكلام" data-zh="语音分离">Speech separation</h2>
+              <span class="st-abbr" dir="ltr">SEP</span>
+            </header>
+            <p class="st-desc" data-fa="دو گفتهٔ واقعی را در دو کانال ترکیب کنید. میزان نشت گفتار بین کانال‌ها را تغییر دهید و سپس صدای بازیابی‌شدهٔ گویندهٔ اول را بشنوید و امتیاز آن را بسنجید.">Mix two real utterances into two channels. Change how much speech leaks between channels, then listen to and score the recovered first speaker.</p>
+            <div class="st-lab">
+              <div class="st-form">
+                <label class="st-field"><span data-fa="نشت واقعی">Actual leakage</span><input id="sep-leak" type="range" min="0" max=".95" value=".65" step=".05" dir="ltr"><output id="sep-leak-value" for="sep-leak" dir="ltr"></output>
+                </label>
+                <label class="st-field"><span data-fa="نشت فرض‌شده">Assumed leakage</span><input id="sep-assumed" type="range" min="0" max=".95" value=".45" step=".05" dir="ltr"><output id="sep-assumed-value" for="sep-assumed" dir="ltr"></output>
+                </label>
+              </div>
+              <div class="st-form">
+                <button id="sep-mix" class="st-button" type="button" data-fa="پخش کانال ۱">Play channel 1</button>
+                <button id="sep-out" class="st-button primary" type="button" data-fa="پخش A بازیابی‌شده">Play recovered A</button>
+                <button id="sep-clean" class="st-button" type="button" data-fa="پخش A اصلی">Play clean A</button>
+              </div>
+              <div class="st-metrics" aria-live="polite">
+                <div><span data-fa="نسبت SI-SDR کانال ۱">Channel 1 SI-SDR</span><strong id="sep-before" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="نسبت SI-SDR خروجی A">Recovered A SI-SDR</span><strong id="sep-after" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="بهبود SI-SDR">SI-SDR improvement</span><strong id="sep-delta" dir="ltr">—</strong>
+                </div>
+              </div>
+              <p class="st-help" data-fa="نشت فرض‌شده را برابر نشت واقعی بگذارید و امتیازها را مقایسه کنید. سپس نزدیک ۰٫۹۵ اختلاف کوچکی ایجاد کنید.">Match the assumed leakage to the actual leakage and compare the scores. Try a mismatch near 0.95.</p><p class="st-status" id="sep-status" role="status"></p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="کانال اول A + αB و کانال دوم αA + B است. آزمایشگاه ماتریس ترکیب دوکاناله را با α فرض‌شده وارون می‌کند. SI-SDR صدای خروجی را با A تمیز می‌سنجد. این تمرین استریوی کنترل‌شده از ترکیب آنی استفاده می‌کند. برای ضبط‌های تک‌کاناله به روش دیگری نیاز دارید.">Channel 1 is A + αB and channel 2 is αA + B. The lab inverts the two-channel mixing matrix using your assumed α. SI-SDR evaluates the output against the available clean A. This is a controlled stereo example using instantaneous mixing; arbitrary mono recordings need a different separation method.</p>
+              <p><a href="https://arxiv.org/abs/1811.02508">SI-SDR</a> · <a href="https://arxiv.org/abs/1809.07454">Conv-TasNet</a></p>
+            </details>
+          </article>
+          <article class="st-card" id="task-enh" tabindex="-1" aria-labelledby="enh-title">
+            <a class="st-return" href="#task-labs" data-fa="↑ انتخاب وظیفه" data-ar="↑ اختر مهمة" data-zh="↑ 选择任务">↑ Choose a task</a>
+            <header>
+              <h2 id="enh-title" data-fa="بهسازی گفتار" data-ar="تحسين الكلام" data-zh="语音增强">Speech enhancement</h2>
+              <span class="st-abbr" dir="ltr">ENH</span>
+            </header>
+            <p class="st-desc" data-fa="یک ضبط تک‌کاناله را با نویز سفید مخلوط کنید. حذف نویز طیفی را اعمال کنید و خروجی را با صدای اصلی مقایسه کنید.">Add white noise to a mono recording. Apply spectral noise reduction and compare the result with clean speech.</p>
+            <div class="st-lab">
+              <div class="st-form">
+                <label class="st-field"><span data-fa="نسبت سیگنال به نویز ورودی">Input signal-to-noise ratio</span>
+                  <input id="enh-snr" type="range" min="-10" max="25" value="0" dir="ltr"><output id="enh-snr-value" for="enh-snr" dir="ltr"></output>
+                </label>
+                <label class="st-field"><span data-fa="شدت حذف نویز">Noise reduction strength</span>
+                  <input id="enh-strength" type="range" min="0" max="3" step=".1" value="1.5" dir="ltr"><output id="enh-strength-value" for="enh-strength" dir="ltr"></output>
+                </label>
+              </div>
+              <div class="st-form">
+                <button id="enh-noisy" class="st-button" type="button" data-fa="پخش ورودی نویزی">Play noisy input</button>
+                <button id="enh-filtered" class="st-button primary" type="button" data-fa="پخش خروجی بهسازی‌شده">Play enhanced output</button>
+                <button id="enh-clean" class="st-button" type="button" data-fa="پخش گفتار تمیز">Play clean speech</button>
+              </div>
+              <div class="st-metrics" aria-live="polite">
+                <div><span data-fa="SI-SDR ورودی">Input SI-SDR</span><strong id="enh-before" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="SI-SDR خروجی">Output SI-SDR</span><strong id="enh-after" dir="ltr">—</strong>
+                </div>
+                <div><span data-fa="تغییر SI-SDR">SI-SDR change</span><strong id="enh-delta" dir="ltr">—</strong>
+                </div>
+              </div>
+              <p class="st-status" id="enh-status" role="status"></p>
+            </div>
+            <details>
+              <summary data-fa="روش و منابع">Method and sources</summary>
+              <p data-fa="ابتدای نمونه فقط نویز دارد و از آن برای تخمین توان طیفی نویز استفاده می‌شود. کاهش نویز با تبدیل فوریهٔ کوتاه‌مدت اعمال می‌شود. با زیاد کردن شدت، کیفیت و اعوجاج خروجی را هم با گوش بسنجید.">The beginning contains noise alone and supplies the noise power estimate. Attenuation is applied in the short-time Fourier domain. As you increase its strength, listen for speech distortion along with noise reduction.</p>
+              <p><a href="https://doi.org/10.1109/TASSP.1979.1163209">Spectral subtraction</a> · <a href="https://arxiv.org/abs/1811.02508">SI-SDR</a></p>
+            </details>
+          </article>
+        </div>
       </div>
     </main>
-
-    <footer class="sp-site-footer card">
-      <p data-i18n="footerPrepared">Prepared by Mohammad Khalooei</p>
-      <p><span data-i18n="footerContact">Email</span>: <a href="mailto:khalooei@aut.ac.ir">khalooei@aut.ac.ir</a> | <a href="mailto:mohammad.khalooei@sharif.edu">mohammad.khalooei@sharif.edu</a></p>
+    <footer class="st-footer">
+      <div class="st-shell">
+        <span data-i18n="footerPrepared">Prepared by Mohammad Khalooei</span>
+        <nav aria-label="Resources">
+          <a href="assets/speech/README.md" data-fa="منابع صوت و مدل">Audio and model sources</a>
+          <a href="mailto:mohammad.khalooei@sharif.ac.ir">mohammad.khalooei@sharif.ac.ir</a>
+        </nav>
+      </div>
     </footer>
-
-    <script>
-      window.ACADEMY_I18N = {
-        en: {
-          globalHighlights: "Highlights",
-          globalResearch: "Research",
-          globalTeaching: "Teaching",
-          globalAcademy: "Academy",
-          globalCurrentTasks: "Academy / Speech Tasks",
-          backAcademy: "← Back to Academy",
-          tasksTitle: "Speech Tasks",
-          tasksSubtitle: "Core application scenarios",
-          trackIntro: "Intro",
-          trackAdvanced: "Advanced",
-          tasksKicker: "Applications",
-          tasksHero: "From research concepts to real-world speech systems",
-          tasksHeroDesc:
-            "Explore the main speech pipelines used in products and research: recognition, synthesis, emotion, speaker identity, diarization, and separation.",
-          tasksExplore: "Explore interactive demos",
-          tasksIntroLab: "Open intro simulators",
-          crumbHome: "Home",
-          crumbAcademy: "Academy",
-          tasksOverview: "Task map",
-          tasksHead: "Key audio/speech tasks",
-          sttTitle: "Speech-to-Text (ASR)",
-          sttDesc: "Example: transcribing lecture audio into searchable text.",
-          ttsTitle: "Text-to-Speech (TTS)",
-          ttsDesc: "Example: generating natural voice from textual input.",
-          sentTitle: "Speech Emotion Recognition",
-          sentDesc: "Example: classify emotional state from prosody and spectral cues.",
-          spkTitle: "Speaker Analysis",
-          spkDesc: "Example: verify if two recordings belong to the same speaker.",
-          diaTitle: "Speaker Diarization",
-          diaDesc: "Example: multi-speaker meeting segmentation (who spoke when).",
-          sepTitle: "Speech Separation / Enhancement",
-          sepDesc: "Example: isolate target speech from noisy mixtures.",
-          linkIntroLabs: "Intro simulators",
-          linkModels: "Foundation models",
-        },
-        fa: {
-          globalHighlights: "برجسته‌ها",
-          globalResearch: "پژوهش",
-          globalTeaching: "تدریس",
-          globalAcademy: "آکادمی",
-          globalCurrentTasks: "آکادمی / تسک‌های صوت",
-          backAcademy: "← بازگشت به آکادمی",
-          tasksTitle: "تسک‌های حوزه صوت",
-          tasksSubtitle: "سناریوهای کاربردی اصلی",
-          trackIntro: "مقدماتی",
-          trackAdvanced: "پیشرفته",
-          tasksKicker: "کاربردها",
-          tasksHero: "از مفاهیم پژوهشی تا سامانه‌های واقعی گفتار",
-          tasksHeroDesc:
-            "مسیرهای اصلی صنعت و پژوهش را ببینید: تشخیص گفتار، سنتز، احساس، هویت گوینده، تفکیک گوینده و جداسازی صوت.",
-          tasksExplore: "مشاهده دموهای تعاملی",
-          tasksIntroLab: "ورود به شبیه‌سازهای مقدماتی",
-          crumbHome: "خانه",
-          crumbAcademy: "آکادمی",
-          tasksOverview: "نقشه تسک‌ها",
-          tasksHead: "تسک‌های کلیدی پردازش گفتار/صوت",
-          sttTitle: "گفتار به متن (ASR)",
-          sttDesc: "مثال: تبدیل صدای کلاس به متن قابل جستجو.",
-          ttsTitle: "متن به گفتار (TTS)",
-          ttsDesc: "مثال: تولید گفتار طبیعی از روی متن.",
-          sentTitle: "تحلیل احساسات گفتار",
-          sentDesc: "مثال: تشخیص حالت احساسی از سرنخ‌های آهنگ و طیف.",
-          spkTitle: "تحلیل گوینده",
-          spkDesc: "مثال: بررسی اینکه دو فایل صوتی از یک گوینده هستند یا نه.",
-          diaTitle: "تفکیک گوینده (Diarization)",
-          diaDesc: "مثال: جلسه چندنفره — چه کسی چه زمانی صحبت کرده است.",
-          sepTitle: "تفکیک/بهبود گفتار",
-          sepDesc: "مثال: استخراج گفتار هدف از ترکیب‌های نویزی.",
-          linkIntroLabs: "شبیه‌سازهای مقدماتی",
-          linkModels: "مدل‌های بنیادین",
-        },
-        ar: {
-          globalHighlights: "الملخص",
-          globalResearch: "البحث",
-          globalTeaching: "التدريس",
-          globalAcademy: "الأكاديمية",
-          globalCurrentTasks: "الأكاديمية / مهام الصوت",
-          backAcademy: "← العودة إلى الأكاديمية",
-          tasksTitle: "مهام الصوت",
-          tasksSubtitle: "سيناريوهات تطبيقية أساسية",
-          trackIntro: "تمهيدي",
-          trackAdvanced: "متقدم",
-          tasksKicker: "التطبيقات",
-          tasksHero: "من المفاهيم البحثية إلى أنظمة الكلام العملية",
-          tasksHeroDesc:
-            "استكشف مسارات الكلام الأساسية: التعرف، التوليد، المشاعر، هوية المتحدث، التقسيم، والفصل.",
-          tasksExplore: "استكشاف العروض التفاعلية",
-          tasksIntroLab: "فتح محاكيات المسار التمهيدي",
-          crumbHome: "الرئيسية",
-          crumbAcademy: "الأكاديمية",
-          tasksOverview: "خريطة المهام",
-          tasksHead: "المهام الأساسية في معالجة الصوت",
-          sttTitle: "تحويل الكلام إلى نص",
-          sttDesc: "مثال: تفريغ محاضرة صوتية إلى نص قابل للبحث.",
-          ttsTitle: "تحويل النص إلى كلام",
-          ttsDesc: "مثال: توليد صوت طبيعي من نص مكتوب.",
-          sentTitle: "تحليل المشاعر من الكلام",
-          sentDesc: "مثال: تصنيف الحالة العاطفية من الخصائص الصوتية.",
-          spkTitle: "تحليل المتحدث",
-          spkDesc: "مثال: التحقق من أن تسجيلين يعودان لنفس المتحدث.",
-          diaTitle: "تقسيم المتحدثين",
-          diaDesc: "مثال: تحديد من تحدث ومتى في اجتماع متعدد المتحدثين.",
-          sepTitle: "فصل/تحسين الكلام",
-          sepDesc: "مثال: عزل الكلام الهدف من خليط ضوضائي.",
-          linkIntroLabs: "محاكيات تمهيدية",
-          linkModels: "نماذج أساسية",
-        },
-        zh: {
-          globalHighlights: "亮点",
-          globalResearch: "研究",
-          globalTeaching: "教学",
-          globalAcademy: "学院",
-          globalCurrentTasks: "学院 / 语音任务",
-          backAcademy: "← 返回学院",
-          tasksTitle: "语音任务",
-          tasksSubtitle: "核心应用场景",
-          trackIntro: "入门",
-          trackAdvanced: "进阶",
-          tasksKicker: "应用",
-          tasksHero: "从研究概念到真实语音系统",
-          tasksHeroDesc: "了解语音识别、合成、情感、说话人、分段与分离等主流路径。",
-          tasksExplore: "查看交互演示",
-          tasksIntroLab: "打开入门模拟器",
-          crumbHome: "首页",
-          crumbAcademy: "学院",
-          tasksOverview: "任务地图",
-          tasksHead: "语音/音频关键任务",
-          sttTitle: "语音转文本 (ASR)",
-          sttDesc: "示例：将课堂音频转成可检索文本。",
-          ttsTitle: "文本转语音 (TTS)",
-          ttsDesc: "示例：由文本生成自然语音。",
-          sentTitle: "语音情感识别",
-          sentDesc: "示例：基于韵律与频谱线索判断情绪状态。",
-          spkTitle: "说话人分析",
-          spkDesc: "示例：判断两段录音是否来自同一人。",
-          diaTitle: "说话人分离/分段",
-          diaDesc: "示例：会议场景中“谁在何时说话”。",
-          sepTitle: "语音分离/增强",
-          sepDesc: "示例：从噪声混合中提取目标语音。",
-          linkIntroLabs: "入门模拟器",
-          linkModels: "基础模型",
-        },
-      };
-    </script>
-    <script src="assets/js/academy-common.js"></script>
-    <script src="assets/js/speech-tasks.js"></script>
   </body>
 </html>

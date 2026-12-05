@@ -168,7 +168,7 @@
           { type: "lab", href: KWS, label: { en: "Open the KWS Lab", fa: "اجرای آزمایشگاه تشخیص کلیدواژه" } },
           { type: "read", href: KWS + "#assignment", label: { en: "Week 8 mini-project brief", fa: "صورت مینی‌پروژهٔ هفتهٔ ۸" } },
           { type: "paper", href: ax("1804.03209"), label: "Speech Commands", meta: "Warden 2018" },
-          { type: "lab", href: SP + "#spk-sim-anchor", label: { en: "Academy · speaker simulator", fa: "آکادمی · شبیه‌ساز گوینده" } },
+          { type: "lab", href: SP + "#spk-sim-anchor", label: { en: "Academy · speaker verification lab", fa: "آکادمی · آزمایشگاه تأیید گوینده" } },
           { type: "lab", href: ST + "#task-spk", label: { en: "Speech Tasks · speaker", fa: "وظایف گفتار · گوینده" } },
           { type: "lab", href: ST + "#task-dia", label: { en: "Speech Tasks · diarization", fa: "وظایف گفتار · دیاریزیشن" } },
           { type: "paper", href: ax("2005.07143"), label: "ECAPA-TDNN", meta: "Desplanques et al. 2020" },
@@ -231,6 +231,7 @@
         topics: { en: ["Enhancement", "Separation / SI-SDR", "Anti-spoofing / EER", "Adversarial audio", "Watermarking", "Fairness"], fa: ["بهسازی", "جداسازی / SI-SDR", "ضدجعل / EER", "صوت خصمانه", "واترمارک", "انصاف"] },
         links: [
           { type: "lab", href: ST + "#task-sep", label: { en: "Speech Tasks · separation", fa: "وظایف گفتار · جداسازی" } },
+          { type: "lab", href: ST + "#task-enh", label: { en: "Speech Tasks · enhancement", fa: "وظایف گفتار · بهسازی" } },
           { type: "paper", href: ax("1809.07454"), label: "Conv-TasNet", meta: "Luo & Mesgarani 2019" },
           { type: "paper", href: ax("2010.13154"), label: "SepFormer", meta: "Subakan et al. 2021" },
           { type: "paper", href: ax("1911.01601"), label: "ASVspoof 2019", meta: "Wang et al. 2020" },

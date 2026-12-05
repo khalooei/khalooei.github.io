@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/speech-processing.css" />
+    <link rel="stylesheet" href="assets/css/speech-labs.css?v=20261205" />
   </head>
   <body>
     <header class="sp-global-header">
@@ -253,25 +254,86 @@
           <p class="sp-note" id="vad-note"></p>
         </article>
 
-        <article class="sp-lab-card" id="spk-sim-anchor">
+        <article class="sp-lab-card sp-lab-card-xl sv-lab" id="spk-sim-anchor">
           <div class="sp-lab-head">
-            <h4 data-i18n="spkSimTitle">Speaker distance simulator</h4>
+            <h4 data-sv="title">Speaker verification lab</h4>
             <button class="sp-full-btn" type="button" data-full-target="spk-sim-anchor" data-i18n="fullScreenBtn">
               Fullscreen
             </button>
           </div>
-          <div class="sp-control-row">
-            <label>
-              <span data-i18n="ctrlClusterGap">Cluster gap</span>
-              <input id="spk-gap" type="range" min="20" max="120" step="2" value="70" />
-            </label>
-            <label>
-              <span data-i18n="ctrlVerifyThreshold">Verification threshold</span>
-              <input id="spk-threshold" type="range" min="10" max="120" step="2" value="52" />
-            </label>
+          <p class="sv-lead" data-sv="lead">Compare recordings with WeSpeaker ResNet34-LM and see how a threshold changes false accepts and false rejects.</p>
+          <div class="sv-grid">
+            <section class="sv-panel" aria-labelledby="sv-compare-title">
+              <h5 id="sv-compare-title" data-sv="compare">Compare two recordings</h5>
+              <label class="sv-field" for="sv-pair">
+                <span data-sv="pair">Recordings</span>
+                <select id="sv-pair">
+                  <option value="same" data-sv="samePreset">Same reader · different sentences</option>
+                  <option value="different" data-sv="differentPreset">Different readers</option>
+                  <option value="chapter" data-sv="chapterPreset">Same reader · different chapters</option>
+                  <option value="files" data-sv="uploadPreset">Two audio files</option>
+                </select>
+              </label>
+              <div id="sv-samples" class="sv-audio-grid">
+                <figure><figcaption id="sv-label-a" dir="ltr"></figcaption><audio id="sv-a" preload="metadata" controls></audio></figure>
+                <figure><figcaption id="sv-label-b" dir="ltr"></figcaption><audio id="sv-b" preload="metadata" controls></audio></figure>
+              </div>
+              <div id="sv-files" class="sv-audio-grid" hidden>
+                <label class="sv-field"><span data-sv="fileA">File A</span><input id="sv-file-a" type="file" accept="audio/*,.wav,.flac,.mp3,.ogg,.m4a"></label>
+                <label class="sv-field"><span data-sv="fileB">File B</span><input id="sv-file-b" type="file" accept="audio/*,.wav,.flac,.mp3,.ogg,.m4a"></label>
+              </div>
+              <label class="sv-field" id="sv-noise-field" for="sv-noise">
+                <span data-sv="noise">Add white noise to recording B before inference</span>
+                <select id="sv-noise">
+                  <option value="clean" data-sv="clean">None</option>
+                  <option value="15" dir="ltr">15 dB SNR</option>
+                  <option value="5" dir="ltr">5 dB SNR</option>
+                  <option value="0" dir="ltr">0 dB SNR</option>
+                </select>
+              </label>
+              <p class="sv-small" data-sv="filesNote">Use isolated speech lasting 1.5–20 seconds per file. The model and runtime load once (about 37 MB). Processing stays on this device.</p>
+              <div class="sv-actions">
+                <button class="sv-button sv-primary" id="sv-run" type="button" data-sv="run">Compare recordings</button>
+                <button class="sv-button" id="sv-play-noisy" type="button" data-sv="playNoisy" hidden>Listen to noisy B</button>
+              </div>
+              <p class="sv-small" id="sv-status" role="status"></p>
+              <div class="sv-result" aria-live="polite">
+                <div><span data-sv="score">Cosine similarity</span><strong id="sv-score" dir="ltr">—</strong></div>
+                <div><span data-sv="decision">Threshold decision</span><strong id="sv-decision">—</strong></div>
+                <div><span data-sv="truth">Dataset label</span><strong id="sv-truth">—</strong></div>
+              </div>
+            </section>
+            <section class="sv-panel" aria-labelledby="sv-threshold-title">
+              <h5 id="sv-threshold-title" data-sv="thresholdLab">Explore the verification threshold</h5>
+              <div class="sv-threshold">
+                <label class="sv-field" for="sv-split"><span data-sv="displaySplit">Score distribution</span>
+                  <select id="sv-split">
+                    <option value="test" data-sv="test">Held-out test</option>
+                    <option value="development" data-sv="development">Development</option>
+                  </select>
+                </label>
+                <label class="sv-field" for="sv-threshold"><span><span data-sv="threshold">Accept when score ≥</span> <output id="sv-threshold-value" for="sv-threshold" dir="ltr">0.38</output></span>
+                  <input id="sv-threshold" type="range" min="-1" max="1" step=".01" value=".38" dir="ltr">
+                </label>
+              </div>
+              <div class="sv-legend">
+                <span class="sv-same" data-sv="sameLegend">Same reader</span>
+                <span class="sv-different" data-sv="differentLegend">Different readers</span>
+              </div>
+              <canvas id="sv-chart" width="640" height="180" aria-hidden="true"></canvas>
+              <div class="sv-result" aria-live="polite">
+                <div><span data-sv="far">False accept rate</span><strong id="sv-far" dir="ltr">—</strong></div>
+                <div><span data-sv="frr">False reject rate</span><strong id="sv-frr" dir="ltr">—</strong></div>
+              </div>
+              <p class="sv-small" id="sv-eval-status" role="status"></p>
+              <p class="sv-small" data-sv="calibrationNote">The default threshold was chosen on four development readers. These results use four different test readers (12 same-reader and 54 different-reader pairs). The pairs share recordings, so they are not independent. The scores are cosine similarities, not probabilities.</p>
+            </section>
           </div>
-          <canvas id="spk-canvas" width="960" height="240"></canvas>
-          <p class="sp-note" id="spk-note"></p>
+          <details class="sv-method">
+            <summary data-sv="method">Method, limits and sources</summary>
+            <p data-sv="methodText">The model compares 256-dimensional embeddings from 80 mean-normalized log-Mel filterbank bands (25 ms frames, 10 ms hop). The bundled recordings are clean, read English. To evaluate Persian, a different microphone or a noisy setting, use recordings from that setting and tune on separate speakers. Playback and thresholding cannot establish a person's identity.</p>
+            <p><a href="https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM">WeSpeaker ResNet34-LM</a> · <a href="https://www.openslr.org/12/">LibriSpeech dev-clean</a> · <a href="assets/speech/README.md" data-sv="provenance">Data and reproducibility notes</a></p>
+          </details>
         </article>
 
         <article class="sp-lab-card" id="fft-stft-anchor">
@@ -323,10 +385,11 @@
 
     <footer class="sp-site-footer card">
       <p data-i18n="footerPrepared">Prepared by Mohammad Khalooei</p>
-      <p><span data-i18n="footerContact">Email</span>: <a href="mailto:khalooei@aut.ac.ir">khalooei@aut.ac.ir</a> | <a href="mailto:mohammad.khalooei@sharif.edu">mohammad.khalooei@sharif.edu</a></p>
+      <p><span data-i18n="footerContact">Email</span>: <a href="mailto:khalooei@aut.ac.ir">khalooei@aut.ac.ir</a> | <a href="mailto:mohammad.khalooei@sharif.ac.ir">mohammad.khalooei@sharif.ac.ir</a></p>
     </footer>
 
     <script src="assets/js/academy-common.js"></script>
-    <script src="assets/js/speech-processing.js"></script>
+    <script src="assets/js/speech-processing.js?v=20261205"></script>
+    <script type="module" src="assets/js/speaker-verification.js?v=20261205"></script>
   </body>
 </html>
