@@ -22,6 +22,10 @@
       .rp-milestones li { border: 1px solid var(--c-line); border-radius: 10px; padding: 0.7rem; background: var(--c-paper); font-size: 0.85rem; position: relative; }
       .rp-milestones b { display: block; color: var(--c-gold); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
       html[dir="rtl"] .rp-milestones b, html[dir="rtl"] .rp-card .rp-n { letter-spacing: 0; }
+      .speech-week-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: .65rem; margin-block: .8rem 1rem; }
+      .speech-week-links a { display: grid; gap: .13rem; padding: .67rem .8rem; border: 1px solid var(--c-line); border-inline-start: 4px solid #7a3fa0; border-radius: 9px; background: var(--c-paper); color: var(--c-navy); text-decoration: none; }
+      .speech-week-links a:hover { background: var(--c-soft); }
+      .speech-week-links span { font-size: .83rem; color: var(--c-muted); }
       .lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.7rem; }
       .lab-tile { display: grid; gap: 0.25rem; padding: 0.85rem 0.95rem; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-paper); text-decoration: none; color: inherit; }
       .lab-tile:hover { border-color: var(--c-gold); }
@@ -69,6 +73,10 @@
       <section class="course-panel cp-section" id="progress">
         <h2 data-i18n="progTitle">Course progress</h2>
         <p class="cp-lead" data-i18n="progLead">Where the class is right now, what has been delivered and what comes next. Every week links to its online lab and to the papers we review.</p>
+        <div class="speech-week-links">
+          <a href="#cp-w-9" data-go="9"><strong data-i18n="nowWeek">Week 9 · Speech foundation models</strong><span data-i18n="nowDesc">Compare AudioLM, VALL-E and SpeechTokenizer.</span></a>
+          <a href="courses/aut-speech2026/kws/"><strong data-i18n="kwsWeek">Week 8 · Keyword Spotting Lab</strong><span data-i18n="kwsDesc">Seven commands, microphone and audio files, with pitch analysis.</span></a>
+        </div>
         <div id="cp-summary" class="cp-summary"></div>
         <div id="cp-roadmap" class="cp-roadmap" aria-label="Course roadmap"></div>
         <div id="cp-filters" class="cp-filters"></div>
@@ -171,6 +179,7 @@
         <h2 data-i18n="labsTitle">Speech &amp; Audio Lab — online material</h2>
         <p class="muted" data-i18n="labsLead">Interactive pages on this website that accompany the lectures.</p>
         <div class="lab-grid">
+          <a class="lab-tile" href="courses/aut-speech2026/kws/"><b data-i18n="kwsWeek">Week 8 · Keyword Spotting Lab</b><span data-i18n="kwsDesc">Seven commands, microphone and audio files, with pitch analysis.</span></a>
           <a class="lab-tile" href="signal-lab/"><b data-i18n="lab1t">Signal Lab</b><span data-i18n="lab1d">Signals, hertz, sampling, Fourier, STFT, Mel and MFCC — with live audio.</span></a>
           <a class="lab-tile" href="speech-processing.html"><b data-i18n="lab2t">Speech Processing Academy</b><span data-i18n="lab2d">Introductory track with STFT, windowing, VAD, speaker and DTW simulators.</span></a>
           <a class="lab-tile" href="speech-tasks.html"><b data-i18n="lab3t">Speech Tasks</b><span data-i18n="lab3d">ASR, TTS, speaker recognition, diarization, separation and emotion.</span></a>
@@ -220,6 +229,8 @@
           subtitle: "از تبدیل فوریه تا مدل‌های خودنظارتی گفتار، Whisper و مدل‌های زبانی گفتاری",
           mastLead: "بیشتر مطالب درس به‌صورت برخط در آزمایشگاه گفتار و صوت همین وب‌سایت است؛ هفته‌های مرور مقاله به مقاله‌های اصلی پیوند دارند.",
           progTitle: "پیشرفت درس",
+          nowWeek: "هفتهٔ ۹ · مدل‌های پایهٔ گفتار", nowDesc: "مقایسهٔ AudioLM، VALL-E و SpeechTokenizer.",
+          kwsWeek: "هفتهٔ ۸ · آزمایشگاه تشخیص کلیدواژه", kwsDesc: "هفت فرمان، ورودی میکروفون و فایل صوتی، همراه با تحلیل بسامد پایه.",
           progLead: "کلاس اکنون کجاست، چه جلساتی برگزار شده و گام بعدی چیست. هر هفته به آزمایشگاه برخط و مقاله‌هایی که مرور می‌کنیم پیوند دارد.",
           rpTitle: "پروژهٔ پژوهشی: از یک وظیفهٔ گفتاری تا مقاله‌ای به سبک کنفرانس",
           rpLead: "هر تیم یک وظیفهٔ گفتاری انتخاب می‌کند و مانند یک مقالهٔ واقعی کنفرانس روی آن کار می‌کند. پیش از اجرای هر آزمایشی، پروژهٔ خود را با چهار کارت زیر توصیف کنید — این ساختاری است که همهٔ مقاله‌های گفتار دنبال می‌کنند.",
@@ -276,7 +287,7 @@
       })();
     </script>
     <script src="assets/js/academy-common.js"></script>
-    <script src="assets/js/course-data-speech2026.js?v=20261120a"></script>
+    <script src="assets/js/course-data-speech2026.js?v=20261205a"></script>
     <script src="assets/js/course-progress.js?v=20261120a"></script>
   </body>
 </html>

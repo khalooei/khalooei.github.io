@@ -1,0 +1,401 @@
+{
+  "rate": 22050,
+  "clips": [
+    {
+      "label": "up",
+      "group": "reference",
+      "start": 0,
+      "length": 8648
+    },
+    {
+      "label": "down",
+      "group": "reference",
+      "start": 8648,
+      "length": 10810
+    },
+    {
+      "label": "left",
+      "group": "reference",
+      "start": 19458,
+      "length": 10810
+    },
+    {
+      "label": "right",
+      "group": "reference",
+      "start": 30268,
+      "length": 10810
+    },
+    {
+      "label": "khalooei",
+      "group": "reference",
+      "start": 41078,
+      "length": 16215
+    },
+    {
+      "label": "amirkabir",
+      "group": "reference",
+      "start": 57293,
+      "length": 19458
+    },
+    {
+      "label": "iran",
+      "group": "reference",
+      "start": 76751,
+      "length": 12972
+    },
+    {
+      "label": "hello",
+      "group": "negative",
+      "start": 89723,
+      "length": 11891
+    },
+    {
+      "label": "stop",
+      "group": "negative",
+      "start": 101614,
+      "length": 11891
+    },
+    {
+      "label": "today",
+      "group": "negative",
+      "start": 113505,
+      "length": 12972
+    },
+    {
+      "label": "bright",
+      "group": "negative",
+      "start": 126477,
+      "length": 9729
+    },
+    {
+      "label": "download",
+      "group": "negative",
+      "start": 136206,
+      "length": 14053
+    },
+    {
+      "label": "cat",
+      "group": "negative",
+      "start": 150259,
+      "length": 9619
+    },
+    {
+      "label": "up",
+      "group": "reference",
+      "start": 159878,
+      "length": 7567
+    },
+    {
+      "label": "down",
+      "group": "reference",
+      "start": 167445,
+      "length": 9729
+    },
+    {
+      "label": "left",
+      "group": "reference",
+      "start": 177174,
+      "length": 9729
+    },
+    {
+      "label": "right",
+      "group": "reference",
+      "start": 186903,
+      "length": 9729
+    },
+    {
+      "label": "khalooei",
+      "group": "reference",
+      "start": 196632,
+      "length": 14053
+    },
+    {
+      "label": "amirkabir",
+      "group": "reference",
+      "start": 210685,
+      "length": 17296
+    },
+    {
+      "label": "iran",
+      "group": "reference",
+      "start": 227981,
+      "length": 11891
+    },
+    {
+      "label": "hello",
+      "group": "negative",
+      "start": 239872,
+      "length": 10810
+    },
+    {
+      "label": "stop",
+      "group": "negative",
+      "start": 250682,
+      "length": 10810
+    },
+    {
+      "label": "today",
+      "group": "negative",
+      "start": 261492,
+      "length": 11891
+    },
+    {
+      "label": "bright",
+      "group": "negative",
+      "start": 273383,
+      "length": 8648
+    },
+    {
+      "label": "download",
+      "group": "negative",
+      "start": 282031,
+      "length": 12972
+    },
+    {
+      "label": "cat",
+      "group": "negative",
+      "start": 295003,
+      "length": 9685
+    },
+    {
+      "label": "up",
+      "group": "reference",
+      "start": 304688,
+      "length": 7220
+    },
+    {
+      "label": "down",
+      "group": "reference",
+      "start": 311908,
+      "length": 9650
+    },
+    {
+      "label": "left",
+      "group": "reference",
+      "start": 321558,
+      "length": 9849
+    },
+    {
+      "label": "right",
+      "group": "reference",
+      "start": 331407,
+      "length": 9451
+    },
+    {
+      "label": "khalooei",
+      "group": "reference",
+      "start": 340858,
+      "length": 15049
+    },
+    {
+      "label": "amirkabir",
+      "group": "reference",
+      "start": 355907,
+      "length": 17754
+    },
+    {
+      "label": "iran",
+      "group": "reference",
+      "start": 373661,
+      "length": 11919
+    },
+    {
+      "label": "hello",
+      "group": "negative",
+      "start": 385580,
+      "length": 11199
+    },
+    {
+      "label": "stop",
+      "group": "negative",
+      "start": 396779,
+      "length": 10750
+    },
+    {
+      "label": "today",
+      "group": "negative",
+      "start": 407529,
+      "length": 12410
+    },
+    {
+      "label": "bright",
+      "group": "negative",
+      "start": 419939,
+      "length": 8811
+    },
+    {
+      "label": "download",
+      "group": "negative",
+      "start": 428750,
+      "length": 13069
+    },
+    {
+      "label": "cat",
+      "group": "negative",
+      "start": 441819,
+      "length": 9453
+    },
+    {
+      "label": "up",
+      "group": "practice",
+      "start": 451272,
+      "length": 8648
+    },
+    {
+      "label": "down",
+      "group": "practice",
+      "start": 459920,
+      "length": 10810
+    },
+    {
+      "label": "left",
+      "group": "practice",
+      "start": 470730,
+      "length": 10810
+    },
+    {
+      "label": "right",
+      "group": "practice",
+      "start": 481540,
+      "length": 10810
+    },
+    {
+      "label": "khalooei",
+      "group": "practice",
+      "start": 492350,
+      "length": 15134
+    },
+    {
+      "label": "amirkabir",
+      "group": "practice",
+      "start": 507484,
+      "length": 18377
+    },
+    {
+      "label": "iran",
+      "group": "practice",
+      "start": 525861,
+      "length": 12972
+    },
+    {
+      "label": "hello",
+      "group": "practice",
+      "start": 538833,
+      "length": 12972
+    },
+    {
+      "label": "stop",
+      "group": "practice",
+      "start": 551805,
+      "length": 11891
+    },
+    {
+      "label": "today",
+      "group": "practice",
+      "start": 563696,
+      "length": 14053
+    },
+    {
+      "label": "bright",
+      "group": "practice",
+      "start": 577749,
+      "length": 9729
+    },
+    {
+      "label": "download",
+      "group": "practice",
+      "start": 587478,
+      "length": 14053
+    },
+    {
+      "label": "cat",
+      "group": "practice",
+      "start": 601531,
+      "length": 10722
+    },
+    {
+      "label": "up",
+      "group": "validation",
+      "start": 612253,
+      "length": 6520
+    },
+    {
+      "label": "down",
+      "group": "validation",
+      "start": 618773,
+      "length": 8168
+    },
+    {
+      "label": "left",
+      "group": "validation",
+      "start": 626941,
+      "length": 8763
+    },
+    {
+      "label": "right",
+      "group": "validation",
+      "start": 635704,
+      "length": 8198
+    },
+    {
+      "label": "khalooei",
+      "group": "validation",
+      "start": 643902,
+      "length": 13608
+    },
+    {
+      "label": "amirkabir",
+      "group": "validation",
+      "start": 657510,
+      "length": 16947
+    },
+    {
+      "label": "iran",
+      "group": "validation",
+      "start": 674457,
+      "length": 10765
+    },
+    {
+      "label": "hello",
+      "group": "validation",
+      "start": 685222,
+      "length": 9942
+    },
+    {
+      "label": "stop",
+      "group": "validation",
+      "start": 695164,
+      "length": 9934
+    },
+    {
+      "label": "today",
+      "group": "validation",
+      "start": 705098,
+      "length": 10866
+    },
+    {
+      "label": "bright",
+      "group": "validation",
+      "start": 715964,
+      "length": 8080
+    },
+    {
+      "label": "download",
+      "group": "validation",
+      "start": 724044,
+      "length": 12100
+    },
+    {
+      "label": "cat",
+      "group": "validation",
+      "start": 736144,
+      "length": 8442
+    },
+    {
+      "label": "silence",
+      "group": "practice",
+      "start": 744586,
+      "length": 11025
+    }
+  ]
+}

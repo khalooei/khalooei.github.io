@@ -1,6 +1,7 @@
 /* aut-speech2026 — course progress data (rendered by course-progress.js). Update `status` each week. */
 (function () {
   var SP = "speech-processing.html", ST = "speech-tasks.html", ADV = "speech-processing-advanced.html", SL = "signal-lab/";
+  var KWS = "courses/aut-speech2026/kws/";
   var ax = function (id) { return "https://arxiv.org/abs/" + id; };
 
   var SSL_EXTRA_EN =
@@ -34,8 +35,8 @@
   window.COURSE_DATA["aut-speech2026"] = window.COURSE_PROGRESS = {
     id: "aut-speech2026",
     totalWeeks: 16,
-    currentWeek: 7,
-    elapsed: 6.5,
+    currentWeek: 9,
+    elapsed: 8,
     termLabel: { en: "Fall 2026 · Amirkabir University of Technology", fa: "پاییز ۱۴۰۵ · دانشگاه صنعتی امیرکبیر" },
     modules: [
       { id: "A", color: "#0b2a4a", name: { en: "Signals & audio foundations", fa: "مبانی سیگنال و صوت" } },
@@ -145,7 +146,7 @@
         ],
       },
       {
-        n: "7.2", module: "C", status: "current", span: 0.5,
+        n: "7.2", module: "C", status: "done", span: 0.5,
         title: { en: "Whisper: large-scale weakly supervised speech recognition", fa: "Whisper: بازشناسی گفتار با نظارت ضعیف در مقیاس بزرگ" },
         short: { en: "Whisper", fa: "Whisper" },
         summary: { en: "Architecture of Whisper: 680k hours of weakly supervised data, log-Mel input, a transformer encoder–decoder, and special tokens for language ID, transcription vs translation and timestamps; zero-shot robustness; variants (large-v3, turbo, Distil-Whisper, faster-whisper).", fa: "معماری Whisper: ۶۸۰ هزار ساعت دادهٔ با نظارت ضعیف، ورودی log-Mel، رمزگذار–رمزگشای ترنسفورمری و توکن‌های ویژه برای تشخیص زبان، رونویسی در برابر ترجمه و برچسب زمانی؛ مقاومت بدون تنظیم؛ نسخه‌ها (large-v3، turbo، Distil-Whisper، faster-whisper)." },
@@ -158,12 +159,15 @@
         ],
       },
       {
-        n: "8", module: "D", status: "upcoming",
+        n: "8", module: "D", status: "done",
         title: { en: "Speech subtasks: speaker, gender, emotion, language and diarization", fa: "زیروظایف گفتار: گوینده، جنسیت، احساس، زبان و دیاریزیشن" },
-        short: { en: "Speaker & paralinguistics", fa: "گوینده و فرازبان" },
+        short: { en: "Speaker & keyword spotting", fa: "گوینده و تشخیص کلیدواژه" },
         summary: { en: "Speaker identification and verification (x-vectors, ECAPA-TDNN, EER), gender and age, speech emotion recognition, language identification, keyword spotting, and speaker diarization (\"who spoke when\", DER).", fa: "شناسایی و تأیید گوینده (x-vector، ECAPA-TDNN، EER)، جنسیت و سن، تشخیص احساس از گفتار، تشخیص زبان، تشخیص کلیدواژه و دیاریزیشن گوینده («چه کسی کی صحبت کرد»، DER)." },
-        topics: { en: ["Speaker verification", "ECAPA-TDNN", "Gender / age", "Emotion", "Language ID", "Diarization / DER"], fa: ["تأیید گوینده", "ECAPA-TDNN", "جنسیت / سن", "احساس", "تشخیص زبان", "دیاریزیشن / DER"] },
+        topics: { en: ["KWS · MFCC + DTW", "Pitch / F0", "Speaker verification", "ECAPA-TDNN", "Emotion", "Language ID", "Diarization / DER"], fa: ["تشخیص کلیدواژه · MFCC + DTW", "بسامد پایه (F0)", "تأیید گوینده", "ECAPA-TDNN", "احساس", "تشخیص زبان", "دیاریزیشن / DER"] },
         links: [
+          { type: "lab", href: KWS, label: { en: "Open the KWS Lab", fa: "اجرای آزمایشگاه تشخیص کلیدواژه" } },
+          { type: "read", href: KWS + "#assignment", label: { en: "Week 8 mini-project brief", fa: "صورت مینی‌پروژهٔ هفتهٔ ۸" } },
+          { type: "paper", href: ax("1804.03209"), label: "Speech Commands", meta: "Warden 2018" },
           { type: "lab", href: SP + "#spk-sim-anchor", label: { en: "Academy · speaker simulator", fa: "آکادمی · شبیه‌ساز گوینده" } },
           { type: "lab", href: ST + "#task-spk", label: { en: "Speech Tasks · speaker", fa: "وظایف گفتار · گوینده" } },
           { type: "lab", href: ST + "#task-dia", label: { en: "Speech Tasks · diarization", fa: "وظایف گفتار · دیاریزیشن" } },
@@ -173,7 +177,7 @@
         ],
       },
       {
-        n: "9", module: "D", status: "upcoming",
+        n: "9", module: "D", status: "current",
         title: { en: "Cutting-edge speech processing: foundation models, tokens and codec language models", fa: "لبهٔ دانش پردازش گفتار: مدل‌های پایه، توکن‌ها و مدل‌های زبانی کدک" },
         short: { en: "Frontier", fa: "مرز دانش" },
         summary: { en: "The 2023–2026 landscape: semantic vs acoustic tokens, audio language modelling (AudioLM), codec language models (VALL-E), unified speech–text models, and how to pick a research topic that is both new and feasible.", fa: "چشم‌انداز ۲۰۲۳ تا ۲۰۲۶: توکن‌های معنایی در برابر صوتی، مدل‌سازی زبانی صوت (AudioLM)، مدل‌های زبانی کدک (VALL-E)، مدل‌های یکپارچهٔ گفتار–متن، و انتخاب موضوع پژوهشی که هم نو باشد و هم شدنی." },
@@ -182,7 +186,13 @@
           { type: "paper", href: ax("2209.03143"), label: "AudioLM", meta: "Borsos et al. 2022" },
           { type: "paper", href: ax("2301.02111"), label: "VALL-E", meta: "Wang et al. 2023" },
           { type: "paper", href: ax("2308.16692"), label: "SpeechTokenizer", meta: "Zhang et al. 2023" },
+          { type: "lab", href: ADV + "#adv-models", label: { en: "Advanced Speech · models", fa: "گفتار پیشرفته · مدل‌ها" } },
         ],
+        extraTitle: { en: "Week 9 reading and discussion", fa: "مطالعه و گفت‌وگوی هفتهٔ ۹" },
+        extra: {
+          en: "<ol><li>Compare what AudioLM and VALL-E encode in each token stream. Which information is needed to preserve words, speaker characteristics and recording conditions?</li><li>Read SpeechTokenizer and identify where semantic and acoustic information are separated.</li><li>Connect one of these design choices to your research project. Identify a dataset, a baseline you can run and a metric for the Week 10 milestone.</li></ol>",
+          fa: "<ol><li>بررسی کنید هر جریان توکن در AudioLM و VALL-E چه چیزی را رمزگذاری می‌کند. برای حفظ کلمات، ویژگی‌های گوینده و شرایط ضبط چه اطلاعاتی لازم است؟</li><li>مقالهٔ SpeechTokenizer را بخوانید و مشخص کنید جداسازی اطلاعات معنایی و آکوستیکی در کدام بخش انجام می‌شود.</li><li>یکی از این تصمیم‌های طراحی را به پروژهٔ پژوهشی خود ربط دهید. برای نقطهٔ عطف هفتهٔ ۱۰، مجموعه‌داده، خط مبنای قابل‌اجرا و معیار ارزیابی را مشخص کنید.</li></ol>",
+        },
       },
       {
         n: "10", module: "D", status: "upcoming",

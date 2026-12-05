@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="آزمایشگاه تشخیص هفت کلیدواژه و تحلیل صدای گوینده، مینی‌تسک هفتهٔ ۸ پردازش گفتار دانشگاه صنعتی امیرکبیر.">
+  <meta name="theme-color" content="#111d2a">
+  <title>آزمایشگاه تشخیص کلیدواژه | AUT Speech 2026</title>
+  <link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#studio" data-en="Skip to studio">رفتن به استودیو</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="../../../aut-speech2026.html#progress" lang="en" dir="ltr"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>AUT <span>Speech Lab</span></a>
+      <nav aria-label="راهبری">
+        <a href="../../../aut-speech2026.html#cp-w-8" data-en="Course · Week 8">درس · هفتهٔ ۸</a>
+        <a href="#assignment" data-en="Assignment">صورت تمرین</a>
+      </nav>
+      <button id="language" type="button" class="language" lang="en">English</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span></span><b data-en="Speech Signal Processing · Week 8">پردازش سیگنال گفتار · هفتهٔ ۸</b></p>
+          <h1 id="page-title" data-en="Keyword Spotting Lab">آزمایشگاه تشخیص کلیدواژه</h1>
+          <p class="lead" data-en="Say one of the seven commands or try a sample. See how the lab matches the word and estimates the speaker’s pitch.">یکی از هفت فرمان را بگویید یا نمونه‌ای آماده آزمایش کنید. ببینید سامانه چگونه کلمه را تشخیص می‌دهد و زیر و بمی صدای گوینده را برآورد می‌کند.</p>
+        </div>
+        <a class="intro-link" href="#assignment"><span data-en="Open the assignment">مشاهدهٔ صورت تمرین</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <noscript><p class="notice">برای اجرای آزمایشگاه JavaScript را فعال کنید. Enable JavaScript to run the lab.</p></noscript>
+      <div class="workspace" id="studio">
+        <section class="console" aria-labelledby="studio-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-en="Audio input">ورودی صوت</p>
+              <h2 id="studio-title" data-en="Recognition studio">استودیوی تشخیص</h2>
+            </div>
+            <span class="signal" id="signal"><i></i><span id="signal-text" data-en="Ready">آماده</span></span>
+          </div>
+          <div class="wave" aria-hidden="true">
+            <canvas id="waveform" width="640" height="155"></canvas>
+            <span dir="ltr">WAVEFORM</span>
+            <b id="duration" dir="ltr">0.00 s</b>
+          </div>
+          <div class="commands" aria-label="کلیدواژه‌ها" dir="ltr">
+            <span data-command="up"><b aria-hidden="true">↑</b> up</span>
+            <span data-command="down"><b aria-hidden="true">↓</b> down</span>
+            <span data-command="left"><b aria-hidden="true">←</b> left</span>
+            <span data-command="right"><b aria-hidden="true">→</b> right</span>
+            <span data-command="khalooei">khalooei</span>
+            <span data-command="amirkabir">amirkabir</span>
+            <span data-command="iran">iran</span>
+          </div>
+
+          <div class="input-actions">
+            <button type="button" id="record" class="primary"><i class="record-icon" aria-hidden="true"></i><span id="record-text" data-en="Record command">ضبط فرمان</span></button>
+            <button type="button" id="upload" class="secondary"><span aria-hidden="true">↥</span><span data-en="Select audio file">انتخاب فایل صوتی</span></button>
+            <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.webm,.m4a" hidden>
+          </div>
+          <p class="input-hint" data-en="Say one word in up to 3 seconds. Audio files can be up to 6 seconds.">یک فرمان را حداکثر در ۳ ثانیه بگویید. فایل صوتی می‌تواند تا ۶ ثانیه باشد.</p>
+          <div class="demo">
+            <label for="demo" data-en="Synthetic sample">نمونهٔ صوت ساختگی</label>
+            <div class="demo-actions">
+              <select id="demo"></select>
+              <button type="button" id="run-demo" class="secondary"><span aria-hidden="true">▷</span><span data-en="Play &amp; analyze">پخش و تحلیل</span></button>
+            </div>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="results" aria-labelledby="results-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-en="Signal analysis">تحلیل سیگنال</p>
+              <h2 id="results-title" data-en="Recognition result">نتیجهٔ تشخیص</h2>
+            </div>
+            <span class="engine" dir="ltr">MFCC + DTW</span>
+          </div>
+          <div class="metrics" aria-live="polite" aria-atomic="true">
+            <div class="metric keyword">
+              <span data-en="Detected command">فرمان تشخیص‌داده‌شده</span>
+              <strong id="keyword" dir="auto">—</strong>
+            </div>
+            <div class="voice-metrics">
+              <div class="metric">
+                <span data-en="Voice-based gender estimate">برآورد جنسیت‌گونه از صدا</span>
+                <strong id="voice-label">—</strong>
+              </div>
+              <div class="metric">
+                <span data-en="Fundamental frequency">بسامد پایهٔ صدا</span>
+                <strong id="pitch" dir="ltr">—</strong>
+              </div>
+            </div>
+          </div>
+          <p class="metric-note" data-en="This estimate uses pitch alone. A person’s gender identity cannot be determined from voice.">این برآورد فقط از زیر و بمی صدا استفاده می‌کند. هویت جنسیتی فرد را نمی‌توان از روی صدا تعیین کرد.</p>
+          <div class="rank-head"><h3 data-en="Closest matches">نزدیک‌ترین الگوها</h3><span data-en="Lower distance is better">فاصلهٔ کمتر بهتر است</span></div>
+          <ol class="rank" id="rank"><li class="empty" data-en="Distances appear after analysis.">فاصله‌ها پس از تحلیل نمایش داده می‌شوند.</li></ol>
+        </section>
+      </div>
+
+      <section class="card calibration" aria-labelledby="calibration-title">
+        <div class="calibration-intro">
+          <h2 id="calibration-title" data-en="Add your pronunciation">تلفظ خودتان را اضافه کنید</h2>
+          <p data-en="Pick a command and record two or three examples in your own voice. Then record it again in the studio to test a fresh take. Audio stays in the browser; examples are cleared when you reload.">فرمانی را انتخاب کنید و دو یا سه نمونه با صدای خودتان ضبط کنید. برای آزمون، در استودیو همان فرمان را دوباره بگویید. پردازش در مرورگر انجام می‌شود و با بارگذاری دوبارهٔ صفحه، الگوها پاک می‌شوند.</p>
+        </div>
+        <div class="calibration-controls">
+          <label for="target" data-en="Command to add">فرمان برای نمونه‌گیری</label>
+          <div class="calibration-actions">
+            <select id="target" dir="ltr"></select>
+            <button type="button" id="train" class="secondary"><i class="record-icon" aria-hidden="true"></i><span id="train-text" data-en="Record example">ضبط نمونه</span></button>
+          </div>
+          <div class="calibration-meta"><span id="counts" role="status"></span><button type="button" id="reset" class="plain" data-en="Clear examples" disabled>پاک کردن نمونه‌ها</button></div>
+          <p id="calibration-status" class="status" role="status"></p>
+        </div>
+      </section>
+
+      <section class="assignment" id="assignment" aria-labelledby="assignment-title">
+        <header class="assignment-head">
+          <p class="eyebrow"><span></span><b data-en="Mini-project · Week 8">مینی‌پروژه · هفتهٔ ۸</b></p>
+          <h2 id="assignment-title" data-en="Build and evaluate a keyword spotter">ساخت و ارزیابی سامانهٔ تشخیص کلیدواژه</h2>
+          <p data-en="Build a system that returns one command for an isolated recording, with a rejection option for silence or out-of-vocabulary speech. Measure speaker-related output separately.">سامانه‌ای بسازید که از یک قطعهٔ گفتار تک‌فرمانی، یک کلیدواژه برگرداند و بتواند سکوت و واژه‌های خارج از واژگان را رد کند. خروجی مربوط به گوینده را جداگانه بسنجید.</p>
+        </header>
+        <div class="brief-grid">
+          <article class="card brief">
+            <h3 data-en="Input, labels and data">ورودی، برچسب‌ها و داده</h3>
+            <ul>
+              <li data-en="Use mono 16 kHz audio and the seven commands shown above. Keep separate labels for unknown words and silence.">از صوت تک‌کانالهٔ ۱۶ کیلوهرتز و هفت فرمان بالا استفاده کنید. برای واژهٔ ناشناخته و سکوت، برچسب‌های جداگانه داشته باشید.</li>
+              <li data-en="Use Speech Commands for the four directions or collect your own. For khalooei, amirkabir and iran, record several consenting speakers and repeat each word under at least two conditions.">برای چهار جهت از Speech Commands یا ضبط خودتان استفاده کنید. برای خالوئی، امیرکبیر و ایران از چند گوینده با رضایتشان نمونه بگیرید و هر واژه را در دست‌کم دو شرایط ضبط کنید.</li>
+              <li data-en="Keep speakers disjoint across training, development and test sets. Include background noise, silence and similar-sounding non-target words.">گویندگان آموزش، توسعه و آزمون را جدا کنید. نویز محیط، سکوت و واژه‌های خارج از هدف با تلفظ مشابه را هم بگنجانید.</li>
+            </ul>
+          </article>
+          <article class="card brief">
+            <h3 data-en="Baseline and evaluation">خط مبنا و ارزیابی</h3>
+            <ul>
+              <li data-en="Build an MFCC + DTW baseline. Tune the maximum distance and runner-up gap on the development split. Compare performance in quiet and noise.">خط مبنای MFCC + DTW را بسازید. بیشینهٔ فاصله و اختلاف با گزینهٔ دوم را روی مجموعهٔ توسعه تنظیم کنید. عملکرد در سکوت محیط و در نویز را مقایسه کنید.</li>
+              <li data-en="Report macro-F1 and a confusion matrix across the seven commands, unknown and silence. Report false acceptance on negative clips, false rejection on commands, and median processing latency.">Macro-F1 و ماتریس درهم‌ریختگی را برای هفت فرمان، ناشناخته و سکوت گزارش کنید. پذیرش اشتباه نمونه‌های منفی، رد اشتباه فرمان‌ها و میانهٔ تأخیر پردازش را جداگانه گزارش کنید.</li>
+              <li data-en="Show F0 and an uncertain voice estimate. If using a labeled gender dataset, use only consented, self-reported labels and report coverage and errors separately from keyword scores.">بسامد پایه و وضعیت «نامطمئن» برآورد صوتی را نمایش دهید. اگر از دادهٔ دارای برچسب جنسیت استفاده می‌کنید، فقط برچسب‌های خوداظهاری با رضایت را به کار ببرید و پوشش و خطاها را جدا از امتیاز کلیدواژه گزارش کنید.</li>
+            </ul>
+          </article>
+          <article class="card brief">
+            <h3 data-en="Deliverables">تحویل تمرین</h3>
+            <ul>
+              <li data-en="Runnable code and a README with setup steps, class labels and the data split.">کد قابل اجرا و README شامل مراحل اجرا، برچسب‌ها و شیوهٔ تقسیم داده.</li>
+              <li data-en="A one- or two-page report with data, method, results and at least three analyzed errors.">گزارش یک تا دو صفحه‌ای شامل داده‌ها، روش، نتایج و تحلیل دست‌کم سه خطا.</li>
+              <li data-en="A short demo showing a recognized command, a rejected word and an uncertain voice estimate.">دموی کوتاه شامل یک فرمان پذیرفته‌شده، یک واژهٔ ردشده و یک برآورد صوتی نامطمئن.</li>
+            </ul>
+          </article>
+        </div>
+        <details class="card method">
+          <summary data-en="How this demo works">این دمو چگونه کار می‌کند؟</summary>
+          <p data-en="The browser resamples audio to 16 kHz, trims low-energy edges, extracts 12 MFCCs per 25 ms frame (10 ms hop), and compares sequences with DTW. The word is rejected if the nearest command exceeds a distance of 1.8, its lead over the next command is below 0.10, or a negative template is closer. A YIN-style pitch estimate is displayed as uncertain from 155 through 185 Hz or when too few frames are reliably voiced.">مرورگر صوت را به ۱۶ کیلوهرتز می‌رساند، ابتدا و انتهای کم‌انرژی را حذف می‌کند و از فریم‌های ۲۵ میلی‌ثانیه‌ای با گام ۱۰ میلی‌ثانیه، ۱۲ ضریب MFCC می‌گیرد. DTW دنباله‌ها را مقایسه می‌کند. اگر فاصلهٔ نزدیک‌ترین فرمان بیش از ۱٫۸ باشد، اختلافش با فرمان دوم کمتر از ۰٫۱۰ باشد یا یک الگوی منفی نزدیک‌تر باشد، واژه رد می‌شود. در برآورد بسامد پایه به روش YIN، بازهٔ ۱۵۵ تا ۱۸۵ هرتز یا تعداد کم فریم‌های واک‌دار معتبر به خروجی «نامطمئن» می‌انجامد.</p>
+          <p data-en="The initial templates and playback examples use eSpeak NG with separate synthetic voice variants. The three Persian keywords use Persian pronunciations. Add a few templates to adapt the demo to your own pronunciation. Scores on synthetic clips do not measure performance on human speech.">الگوهای اولیه و نمونه‌های پخش از گونه‌های متفاوت صدای ساختگی eSpeak NG ساخته شده‌اند. سه کلیدواژهٔ فارسی با تلفظ فارسی‌اند. برای سازگار کردن دمو با تلفظ خود، چند الگو اضافه کنید. امتیاز نمونه‌های ساختگی معیار عملکرد روی گفتار انسانی نیست.</p>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/1804.03209">Speech Commands ↗</a>
+            <a href="https://doi.org/10.1121/1.1458024">YIN ↗</a>
+            <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG ↗</a>
+            <a href="dsp.js" data-en="DSP source ↗">کد پردازش سیگنال ↗</a>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="shell"><span data-en="Speech Signal Processing · Amirkabir University of Technology">پردازش سیگنال گفتار · دانشگاه صنعتی امیرکبیر</span><a href="../../../aut-speech2026.html#progress" data-en="Course progress ↗">پیشرفت درس ↗</a></div></footer>
+</body>
+</html>
