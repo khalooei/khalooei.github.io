@@ -8,7 +8,7 @@
     {
       title:
         "Self-adaptive revisiting awareness for enhancing robustness and generalization in classification tasks",
-      venue: "Machine Learning with Applications · 2026",
+      venue: "Machine Learning with Applications (Elsevier, Q1 journal) · 2026",
       href:
         "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=2HFVUn4AAAAJ&citation_for_view=2HFVUn4AAAAJ:hqOjcs7Dif8C",
       page: "SARA/",

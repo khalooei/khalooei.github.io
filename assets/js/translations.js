@@ -88,9 +88,16 @@ window.I18N = {
         },
         {
           tag: "Paper accepted",
-          title: "SARA accepted in Machine Learning with Applications",
+          title: "SARA accepted in Machine Learning with Applications (Q1)",
           desc: "Self-Adaptive Revisiting Awareness for robust, generalizable classification — with Maryam Amirmazlaghani and Mohammad Mehdi Homayounpour. Code and project page.",
           href: "SARA/",
+          isNew: true,
+        },
+        {
+          tag: "New simulator",
+          title: "NN Lab: neural networks, step by step",
+          desc: "From one neuron to backprop, MLPs, CNNs and attention — train every model live.",
+          href: "nn-lab/",
           isNew: true,
         },
         {
@@ -191,10 +198,17 @@ window.I18N = {
       subtitle: "Open, browser-based simulators that make machine learning and signal processing tangible.",
       items: [
         {
+          title: "NN Lab: neural networks from one neuron to CNNs and attention",
+          desc: "An interactive course: the neuron and activations, gradient descent and optimisers, backpropagation step by step on a computational graph, a network playground, vanishing gradients and overfitting, convolution and pooling, a CNN explainer that trains on digits in your browser, RNNs and self-attention.",
+          href: "nn-lab/",
+          featured: true,
+          badge: "New",
+          cta: "Open",
+        },
+        {
           title: "ML Lab: interactive machine learning simulators",
           desc: "SVM kernels from linear to RBF, the kernel trick in 3D, decision trees, random forests, AdaBoost and gradient boosting, k-NN, logistic regression, naive Bayes and neural networks — draw your own data and watch every model learn.",
           href: "ml-lab/",
-          featured: true,
           badge: "New",
           cta: "Open",
         },
@@ -391,9 +405,16 @@ window.I18N = {
         },
         {
           tag: "مقالهٔ پذیرفته‌شده",
-          title: "پذیرش مقالهٔ SARA در مجلهٔ Machine Learning with Applications",
+          title: "پذیرش مقالهٔ SARA در مجلهٔ Machine Learning with Applications ‏(Q1)",
           desc: "آگاهی بازبینی خودتطبیقی برای دسته‌بندی مقاوم و تعمیم‌پذیر — با مریم امیرمزلقانی و محمدمهدی همایون‌پور. کد و صفحهٔ پروژه.",
           href: "SARA/",
+          isNew: true,
+        },
+        {
+          tag: "شبیه‌ساز جدید",
+          title: "آزمایشگاه شبکهٔ عصبی، گام‌به‌گام",
+          desc: "از یک نورون تا پس‌انتشار، MLP، CNN و توجه — همهٔ مدل‌ها را زنده آموزش دهید.",
+          href: "nn-lab/",
           isNew: true,
         },
         {
@@ -494,10 +515,17 @@ window.I18N = {
       subtitle: "شبیه‌سازهای آزاد و تحت وب که یادگیری ماشین و پردازش سیگنال را ملموس می‌کنند.",
       items: [
         {
+          title: "آزمایشگاه شبکهٔ عصبی: از یک نورون تا CNN و توجه",
+          desc: "یک دورهٔ تعاملی: نورون و توابع فعال‌سازی، نزول گرادیان و بهینه‌سازها، پس‌انتشار گام‌به‌گام روی گراف محاسباتی، زمین بازی شبکه، محوشدگی گرادیان و بیش‌برازش، کانولوشن و ادغام، تشریح CNN که در مرورگر شما روی ارقام آموزش می‌بیند، RNN و خودتوجهی.",
+          href: "nn-lab/",
+          featured: true,
+          badge: "جدید",
+          cta: "باز کن",
+        },
+        {
           title: "آزمایشگاه یادگیری ماشین: شبیه‌سازهای تعاملی",
           desc: "هسته‌های SVM از خطی تا RBF، ترفند هسته در سه‌بعد، درخت تصمیم، جنگل تصادفی، AdaBoost و تقویت گرادیان، k-NN، رگرسیون لجستیک، بیز ساده و شبکهٔ عصبی — داده‌های خودتان را رسم کنید و یادگیری هر مدل را ببینید.",
           href: "ml-lab/",
-          featured: true,
           badge: "جدید",
           cta: "باز کن",
         },
@@ -694,9 +722,16 @@ window.I18N = {
         },
         {
           tag: "ورقة مقبولة",
-          title: "قبول ورقة SARA في مجلة Machine Learning with Applications",
+          title: "قبول ورقة SARA في مجلة Machine Learning with Applications ‏(Q1)",
           desc: "الوعي التكيّفي بإعادة الزيارة لتصنيف متين وقابل للتعميم — مع مريم أمير مزلقاني ومحمد مهدي همايون‌بور. الشيفرة وصفحة المشروع.",
           href: "SARA/",
+          isNew: true,
+        },
+        {
+          tag: "محاكي جديد",
+          title: "مختبر الشبكات العصبية خطوة بخطوة",
+          desc: "من عصبون واحد إلى الانتشار العكسي وMLP وCNN والانتباه — درّب كل نموذج مباشرةً.",
+          href: "nn-lab/",
           isNew: true,
         },
         {
@@ -797,10 +832,17 @@ window.I18N = {
       subtitle: "محاكيات مفتوحة تعمل في المتصفح تجعل التعلّم الآلي ومعالجة الإشارات ملموسة.",
       items: [
         {
+          title: "مختبر الشبكات العصبية: من عصبون واحد إلى CNN والانتباه",
+          desc: "دورة تفاعلية: العصبون ودوال التنشيط، النزول التدريجي والمحسِّنات، الانتشار العكسي خطوة بخطوة على رسم حسابي، ملعب للشبكات، تلاشي التدرجات والإفراط في التخصيص، الالتفاف والتجميع، شرح لشبكة CNN تتدرّب على الأرقام في متصفحك، الشبكات التكرارية والانتباه الذاتي.",
+          href: "nn-lab/",
+          featured: true,
+          badge: "جديد",
+          cta: "افتح",
+        },
+        {
           title: "مختبر تعلّم الآلة: محاكيات تفاعلية",
           desc: "نوى SVM من الخطية إلى RBF، حيلة النواة ثلاثية الأبعاد، أشجار القرار، الغابات العشوائية، AdaBoost والتعزيز التدرجي، k-NN، الانحدار اللوجستي، بايز الساذج والشبكات العصبية — ارسم بياناتك وشاهد كل نموذج يتعلّم.",
           href: "ml-lab/",
-          featured: true,
           badge: "جديد",
           cta: "افتح",
         },
@@ -997,9 +1039,16 @@ window.I18N = {
         },
         {
           tag: "论文录用",
-          title: "SARA 论文被 Machine Learning with Applications 录用",
+          title: "SARA 论文被 Q1 期刊 Machine Learning with Applications 录用",
           desc: "自适应重访感知（SARA），提升分类的鲁棒性与泛化能力 —— 与 Maryam Amirmazlaghani、Mohammad Mehdi Homayounpour 合作。附代码与项目主页。",
           href: "SARA/",
+          isNew: true,
+        },
+        {
+          tag: "新模拟器",
+          title: "神经网络实验室：循序渐进",
+          desc: "从单个神经元到反向传播、MLP、CNN 与注意力——每个模型都在浏览器中实时训练。",
+          href: "nn-lab/",
           isNew: true,
         },
         {
@@ -1100,10 +1149,17 @@ window.I18N = {
       subtitle: "开放的浏览器端模拟器，让机器学习与信号处理直观可感。",
       items: [
         {
+          title: "神经网络实验室：从单个神经元到 CNN 与注意力",
+          desc: "交互式课程：神经元与激活函数、梯度下降与优化器、在计算图上逐步演示反向传播、网络游乐场、梯度消失与过拟合、卷积与池化、在浏览器中用数字训练的 CNN 可视化解释器、RNN 与自注意力。",
+          href: "nn-lab/",
+          featured: true,
+          badge: "新",
+          cta: "打开",
+        },
+        {
           title: "机器学习实验室：交互式模拟器",
           desc: "从线性到 RBF 的 SVM 核函数、三维核技巧、决策树、随机森林、AdaBoost 与梯度提升、k-NN、逻辑回归、朴素贝叶斯和神经网络 —— 画出你自己的数据，观察每个模型如何学习。",
           href: "ml-lab/",
-          featured: true,
           badge: "新",
           cta: "打开",
         },

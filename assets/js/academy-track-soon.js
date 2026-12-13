@@ -162,10 +162,10 @@
     var track = document.body.getAttribute("data-academy-track");
     if (!track || !TRACKS[track]) return;
     window.ACADEMY_I18N = {
-      en: Object.assign({ globalHighlights: "Highlights", globalResearch: "Research", globalTeaching: "Teaching", globalAcademy: "Academy", comingSoon: "Coming soon" }, TRACKS[track].en),
-      fa: Object.assign({ globalHighlights: "برجسته‌ها", globalResearch: "پژوهش", globalTeaching: "تدریس", globalAcademy: "آکادمی", comingSoon: "به‌زودی" }, TRACKS[track].fa),
-      ar: Object.assign({ globalHighlights: "الملخص", globalResearch: "البحث", globalTeaching: "التدريس", globalAcademy: "الأكاديمية", comingSoon: "قريبًا" }, TRACKS[track].ar),
-      zh: Object.assign({ globalHighlights: "亮点", globalResearch: "研究", globalTeaching: "教学", globalAcademy: "学院", comingSoon: "即将推出" }, TRACKS[track].zh),
+      en: Object.assign({ globalHighlights: "Highlights", globalResearch: "Research", globalTeaching: "Teaching", globalAcademy: "Academy", comingSoon: "Coming soon", openNnLab: "Open the interactive NN Lab →" }, TRACKS[track].en),
+      fa: Object.assign({ globalHighlights: "برجسته‌ها", globalResearch: "پژوهش", globalTeaching: "تدریس", globalAcademy: "آکادمی", comingSoon: "به‌زودی", openNnLab: "ورود به آزمایشگاه تعاملی شبکهٔ عصبی ←" }, TRACKS[track].fa),
+      ar: Object.assign({ globalHighlights: "الملخص", globalResearch: "البحث", globalTeaching: "التدريس", globalAcademy: "الأكاديمية", comingSoon: "قريبًا", openNnLab: "افتح مختبر الشبكات العصبية التفاعلي ←" }, TRACKS[track].ar),
+      zh: Object.assign({ globalHighlights: "亮点", globalResearch: "研究", globalTeaching: "教学", globalAcademy: "学院", comingSoon: "即将推出", openNnLab: "打开交互式神经网络实验室 →" }, TRACKS[track].zh),
     };
 
     var listEl = document.querySelector("[data-i18n-list='topics']");

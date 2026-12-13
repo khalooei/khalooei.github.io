@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NN Lab: an interactive tutorial on neural networks, from a single neuron to multilayer perceptrons, backpropagation, deep training, convolutional networks, RNNs and attention. Every model trains live in your browser. By Mohammad Khalooei." />
+  <meta name="author" content="Mohammad Khalooei" />
+  <meta name="theme-color" content="#070b17" />
+  <title>NN Lab — Neural networks, from one neuron to CNNs and attention | Mohammad Khalooei</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1629'/%3E%3Cg stroke='%237798ff' stroke-width='1.6'%3E%3Cpath d='M8 9 16 16 8 23M16 16 24 16'/%3E%3C/g%3E%3Ccircle cx='8' cy='9' r='3' fill='%2345d9f5'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%23ff5d9e'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23ffcb57'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%2346e4b0'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <link rel="stylesheet" href="../ml-lab/style.css?v=20261212a" />
+  <link rel="stylesheet" href="style.css?v=20261212a" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html#apps" title="Mohammad Khalooei"><span class="pulse"></span><span>NN Lab</span><small>· M. Khalooei</small></a>
+      <nav class="chap-nav" id="chapNav" aria-label="Chapters">
+        <a href="#neuron"><b>1</b><span data-i18n="nav1">Neuron</span></a>
+        <a href="#learning"><b>2</b><span data-i18n="nav2">Learning</span></a>
+        <a href="#backprop"><b>3</b><span data-i18n="nav3">Backprop</span></a>
+        <a href="#mlp"><b>4</b><span data-i18n="nav4">MLP</span></a>
+        <a href="#deep"><b>5</b><span data-i18n="nav5">Deep training</span></a>
+        <a href="#cnn"><b>6</b><span data-i18n="nav6">CNN</span></a>
+        <a href="#beyond"><b>7</b><span data-i18n="nav7">RNN · Attention</span></a>
+        <a href="#map"><b>8</b><span data-i18n="nav8">Map</span></a>
+      </nav>
+      <div class="lab-switch" role="group" aria-label="Labs">
+        <a href="../ml-lab/" data-i18n="swSup">Supervised</a><a href="../unsupervised-lab/" data-i18n="swUnsup">Unsupervised</a><a class="on" aria-current="page" data-i18n="swNn">Neural</a>
+      </div>
+      <button class="lang-btn" id="langBtn" type="button">فارسی</button>
+    </div>
+    <div class="progress"><i id="progressBar"></i></div>
+  </header>
+
+  <nav class="side-nav" id="sideNav" aria-label="Simulator guide">
+    <button type="button" class="sn-arrow" id="snPrev" aria-label="Previous simulator"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+    <div class="sn-items" id="snItems">
+      <a href="#neuron">1</a><a href="#learning">2</a><a href="#backprop">3</a><a href="#mlp">4</a><a href="#deep">5</a><a href="#cnn">6</a><a href="#beyond">7</a><a href="#map">8</a>
+    </div>
+    <span class="sn-cur" id="snCur">—</span>
+    <button type="button" class="sn-arrow" id="snNext" aria-label="Next simulator"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  </nav>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="heroEyebrow">Interactive neural network course</span></div>
+        <h1 data-i18n="heroTitle">From one neuron to <em>deep networks</em>, step by step.</h1>
+        <p class="lead" data-i18n="heroLead">Start with a single artificial neuron and turn its knobs by hand. Then watch it learn by gradient descent, step through backpropagation one chain-rule multiplication at a time, and see hidden layers bend space until the classes come apart. After that, train deep networks and find out why they vanish, explode or overfit. Slide a convolution kernel across an image, train a real CNN on digits right here, and open up every feature map. The last stop is recurrence and attention. Every number on this page is computed live in your browser, by code written from scratch.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#neuron" data-i18n="heroStart">Start with one neuron →</a>
+          <a class="btn" href="#backprop" data-i18n="heroBp">Backprop, step by step</a>
+          <a class="btn" href="#simPlay" data-i18n="heroPlay">Network playground</a>
+          <a class="btn" href="#simCnn" data-i18n="heroCnn">CNN explainer</a>
+        </div>
+        <div class="hero-meta">
+          <span><span data-i18n="byLabel">Designed &amp; developed by</span> <strong data-i18n="authorName">Mohammad Khalooei</strong></span>
+          <a href="mailto:mohammad.khalooei@sharif.edu">mohammad.khalooei@sharif.edu</a>
+          <span>🖱 <span data-i18n="heroTip">Tip: most diagrams react to dragging, clicking and hovering</span></span>
+        </div>
+        <ol class="roadmap roadmap-8">
+          <li><a href="#neuron"><b>01</b><span data-i18n="rm1">The artificial neuron</span></a></li>
+          <li><a href="#learning"><b>02</b><span data-i18n="rm2">Loss &amp; gradient descent</span></a></li>
+          <li><a href="#backprop"><b>03</b><span data-i18n="rm3">Backpropagation</span></a></li>
+          <li><a href="#mlp"><b>04</b><span data-i18n="rm4">Multilayer perceptrons</span></a></li>
+          <li><a href="#deep"><b>05</b><span data-i18n="rm5">Training deep networks</span></a></li>
+          <li><a href="#cnn"><b>06</b><span data-i18n="rm6">Convolutional networks</span></a></li>
+          <li><a href="#beyond"><b>07</b><span data-i18n="rm7">Recurrence &amp; attention</span></a></li>
+          <li><a href="#map"><b>08</b><span data-i18n="rm8">Map, cheat sheet, next steps</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= 1. NEURON ================= -->
+      <section class="chapter" id="neuron">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">01</div>
+          <div>
+            <div class="kicker" data-i18n="c1Kicker">The building block</div>
+            <h2 data-i18n="c1Title">The artificial neuron</h2>
+            <p data-i18n="c1Lead">A neuron does three things. It <b>weighs</b> each input, <b>adds</b> them up together with a bias, and passes the sum through a nonlinear <b>activation</b>. The weights say how much each input matters and in which direction. The bias shifts the threshold. The activation decides what comes out. Geometrically, the weights and the bias define a straight line (in more dimensions, a hyperplane). On one side of it the neuron is “on”, on the other side it is “off”. Everything else on this page is built from copies of this one unit.</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>Σ</i><span data-i18n="c1i1t">Weighted sum</span></h4><p data-i18n="c1i1p">The pre-activation z is a dot product plus a bias. Its sign tells you which side of the line x is on.</p><div class="math" data-tex="z=\mathbf w^\top\mathbf x+b=\textstyle\sum_i w_i x_i+b"></div></div>
+          <div class="idea"><h4><i>σ</i><span data-i18n="c1i2t">Activation</span></h4><p data-i18n="c1i2p">A nonlinear function squashes or clips z. Without it, any stack of layers would collapse into one linear map.</p><div class="math" data-tex="a=\varphi(z),\quad \varphi\in\{\sigma,\tanh,\mathrm{ReLU},\dots\}"></div></div>
+          <div class="idea"><h4><i>⟂</i><span data-i18n="c1i3t">Geometry</span></h4><p data-i18n="c1i3p">w is perpendicular to the boundary and points to the “on” side. ‖w‖ sets how sharp the transition is.</p><div class="math" data-tex="\text{boundary: }\{\mathbf x:\mathbf w^\top\mathbf x+b=0\},\ \ \text{dist}=\tfrac{|z|}{\|\mathbf w\|}"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simNeuron">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 1.1</div>
+              <h3 data-i18n="neuTitle">Anatomy of a neuron, live</h3>
+              <p class="sim-desc" data-i18n="neuDesc">Change the inputs, weights and bias and watch the signal flow. The thickness of each wire is |wᵢxᵢ| and its colour is the sign. On the right is the same neuron seen as a function of the plane. Drag the white point to move the input, and drag the yellow arrow to change w.</p>
+            </div>
+            <span class="badge">a = φ(w₁x₁ + w₂x₂ + b)</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="cols cols-2">
+                <div class="screen h-xl"><span class="screen-label" data-i18n="neuDiagLbl">Signal flow</span><canvas id="neuDiag"></canvas></div>
+                <div class="screen h-xl"><span class="screen-label" data-i18n="neuPlaneLbl">Output over the input plane</span><canvas id="neuPlane" class="grab"></canvas></div>
+              </div>
+              <div class="formula live"><div class="f-item math eq" id="neuEq"></div></div>
+            </div>
+            <aside class="panel">
+              <div class="ctrl"><label><span>x₁</span><output id="neuX1Out"></output></label><input type="range" id="neuX1" min="-2" max="2" step="0.01" value="0.8" /></div>
+              <div class="ctrl"><label><span>x₂</span><output id="neuX2Out"></output></label><input type="range" id="neuX2" min="-2" max="2" step="0.01" value="-0.4" /></div>
+              <div class="ctrl"><label><span>w₁</span><output id="neuW1Out"></output></label><input type="range" id="neuW1" min="-3" max="3" step="0.01" value="1.4" /></div>
+              <div class="ctrl"><label><span>w₂</span><output id="neuW2Out"></output></label><input type="range" id="neuW2" min="-3" max="3" step="0.01" value="1.1" /></div>
+              <div class="ctrl"><label><span data-i18n="biasLbl">bias b</span><output id="neuBOut"></output></label><input type="range" id="neuB" min="-3" max="3" step="0.01" value="-0.2" /></div>
+              <div><div class="panel-title" data-i18n="activation">Activation</div><div class="seg" id="neuAct"><button data-v="step">step</button><button data-v="sigmoid" class="on">sigmoid</button><button data-v="tanh">tanh</button><button data-v="relu">ReLU</button></div></div>
+              <div class="readouts" id="neuRo"></div>
+              <div class="note" data-i18n="neuNote">Set the activation to <b>step</b> and you have Rosenblatt’s 1958 perceptron. Swap in sigmoid and the same unit outputs a probability. That is logistic regression.</div>
+            </aside>
+          </div>
+          <div class="note teal"><b data-i18n="tryIt">Try it:</b> <span data-i18n="neuTry">Double both weights. The boundary does not move, but the transition gets twice as sharp. Now change only the bias. The line slides along w without turning.</span></div>
+        </article>
+
+        <article class="sim reveal" id="simAct">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 1.2</div>
+              <h3 data-i18n="actTitle">Activation function gallery</h3>
+              <p class="sim-desc" data-i18n="actDesc">Each activation in its solid colour, with its derivative dashed. The derivative is what backpropagation multiplies by, so wherever it is close to zero, learning stalls. Those regions are shaded red. Hover over the plot to read the values.</p>
+            </div>
+            <span class="badge">φ(z), φ′(z)</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen h-xl"><canvas id="actPlot"></canvas></div>
+              <div class="inspector" id="actInsp"></div>
+            </div>
+            <aside class="panel">
+              <div class="seg" id="actPick"><button data-v="sigmoid" class="on">sigmoid</button><button data-v="tanh">tanh</button><button data-v="relu">ReLU</button><button data-v="leaky">Leaky ReLU</button><button data-v="elu">ELU</button><button data-v="gelu">GELU</button><button data-v="swish">Swish</button><button data-v="softplus">softplus</button><button data-v="step">step</button></div>
+              <div class="toggles"><label class="toggle"><input type="checkbox" id="actDeriv" checked /><span data-i18n="showDeriv">derivative</span></label><label class="toggle"><input type="checkbox" id="actAll" /><span data-i18n="compareAll">compare all</span></label></div>
+              <div class="math eq" id="actEq"></div>
+              <div class="note" id="actNote"></div>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 2. LEARNING ================= -->
+      <section class="chapter" id="learning">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">02</div>
+          <div>
+            <div class="kicker" data-i18n="c2Kicker">How a network learns</div>
+            <h2 data-i18n="c2Title">Loss functions and gradient descent</h2>
+            <p data-i18n="c2Lead">Learning turns into optimisation once you can score a mistake. A <b>loss function</b> L(w) measures how wrong the network is on the training data. Every setting of the weights is a point on a landscape, and the loss is its height. The <b>gradient</b> ∇L points uphill, so we take a small step the other way. The size of that step is the <b>learning rate</b> η. It is the most important knob in deep learning: too small and nothing happens, too large and training diverges. Modern <b>optimisers</b> such as momentum and Adam remember past gradients so they roll through ravines faster.</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>L</i><span data-i18n="c2i1t">Cross-entropy loss</span></h4><p data-i18n="c2i1p">For probabilities, punish confident mistakes hard. It is the negative log-likelihood of the labels.</p><div class="math" data-tex="L=-\tfrac1n\textstyle\sum_i\big[y_i\log p_i+(1-y_i)\log(1-p_i)\big]"></div></div>
+          <div class="idea"><h4><i>∇</i><span data-i18n="c2i2t">Gradient descent</span></h4><p data-i18n="c2i2p">Move against the gradient. Stochastic GD estimates the gradient from a random mini-batch.</p><div class="math" data-tex="\mathbf w_{t+1}=\mathbf w_t-\eta\,\nabla_{\mathbf w}L(\mathbf w_t)"></div></div>
+          <div class="idea"><h4><i>m</i><span data-i18n="c2i3t">Momentum &amp; Adam</span></h4><p data-i18n="c2i3p">Average the gradients (m) and their squares (v), then take a normalised step for each weight.</p><div class="math" data-tex="\mathbf w\leftarrow\mathbf w-\eta\,\hat{\mathbf m}/(\sqrt{\hat{\mathbf v}}+\epsilon)"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simFit">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 2.1</div>
+              <h3 data-i18n="fitTitle">Watch one neuron learn: data space and weight space</h3>
+              <p class="sim-desc" data-i18n="fitDesc">On the left is the data with the neuron’s current boundary. On the right is the loss landscape over the two weights (w₁, w₂), with the bias held at its current value. Every gradient step moves the white dot downhill on the right and turns the line on the left. Click anywhere on the landscape to teleport the weights there.</p>
+            </div>
+            <span class="badge">w ← w − η ∇L</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="cols cols-2">
+                <div class="screen board-sm"><span class="screen-label" data-i18n="dataSpace">Data space</span><canvas id="fitBoard"></canvas></div>
+                <div class="screen board-sm"><span class="screen-label" data-i18n="weightSpace">Weight space: L(w₁, w₂)</span><canvas id="fitLand" class="grab"></canvas></div>
+              </div>
+              <div class="screen h-sm2"><span class="screen-label" data-i18n="lossCurve">Loss per step</span><canvas id="fitCurve"></canvas></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="dataset">Dataset</div><div class="seg" id="fitData"><button data-v="easy" class="on" data-i18n="dsEasy">separable</button><button data-v="overlap" data-i18n="dsOverlap">overlapping</button><button data-v="xor">XOR</button></div></div>
+              <div><div class="panel-title" data-i18n="lossFn">Loss</div><div class="seg" id="fitLoss"><button data-v="bce" class="on" data-i18n="lossBce">cross-entropy</button><button data-v="mse" data-i18n="lossMse">squared error</button></div></div>
+              <div class="ctrl"><label><span data-i18n="lrLbl">learning rate η</span><output id="fitLrOut"></output></label><input type="range" id="fitLr" min="-2.5" max="1.3" step="0.01" value="-0.3" /></div>
+              <div class="row">
+                <button class="btn primary" id="fitRun" data-i18n="train">▶ Train</button>
+                <button class="btn small" id="fitStep" data-i18n="step1">Step</button>
+                <button class="btn small" id="fitReset" data-i18n="reset">↺ Reset</button>
+              </div>
+              <div class="readouts" id="fitRo"></div>
+              <div class="note" id="fitNote"></div>
+            </aside>
+          </div>
+          <div class="note teal"><b data-i18n="tryIt">Try it:</b> <span data-i18n="fitTry">Push η above 5 and watch the dot zig-zag and blow up. Switch to <b>squared error</b>: the landscape develops flat plateaus where a sigmoid is saturated, which is why classifiers use cross-entropy. On <b>XOR</b> no point on the landscape is good. One neuron is simply not enough.</span></div>
+        </article>
+
+        <article class="sim reveal" id="simOpt">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 2.2</div>
+              <h3 data-i18n="optTitle">Optimiser race on a loss landscape</h3>
+              <p class="sim-desc" data-i18n="optDesc">Four optimisers start from the same point. Click anywhere to set the starting point. Turn on gradient noise to mimic small mini-batches.</p>
+            </div>
+            <span class="badge">SGD · Momentum · RMSProp · Adam</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen board"><canvas id="optLand"></canvas></div>
+              <div class="screen h-sm2"><span class="screen-label" data-i18n="lossCurveLog">Loss per step (log scale)</span><canvas id="optCurve"></canvas></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="landscape">Landscape</div><div class="seg" id="optFn"><button data-v="bowl" data-i18n="fBowl">tilted bowl</button><button data-v="ravine" class="on" data-i18n="fRavine">narrow ravine</button><button data-v="rosen">Rosenbrock</button><button data-v="saddle" data-i18n="fSaddle">saddle</button><button data-v="multi" data-i18n="fMulti">many minima</button></div></div>
+              <div class="toggles" id="optWho"></div>
+              <div class="ctrl"><label><span data-i18n="lrLbl">learning rate η</span><output id="optLrOut"></output></label><input type="range" id="optLr" min="-3" max="0" step="0.01" value="-1.7" /></div>
+              <div class="ctrl"><label><span data-i18n="noiseLbl">gradient noise</span><output id="optNoiseOut"></output></label><input type="range" id="optNoise" min="0" max="2" step="0.01" value="0" /></div>
+              <div class="row">
+                <button class="btn primary" id="optRun" data-i18n="race">▶ Race</button>
+                <button class="btn small" id="optReset" data-i18n="reset">↺ Reset</button>
+              </div>
+              <div class="readouts" id="optRo"></div>
+              <div class="note" data-i18n="optNote">In the <b>ravine</b>, plain SGD bounces between the walls because the gradient points across the valley, not along it. Momentum averages the bounces away. RMSProp and Adam rescale each direction by its own gradient size.</div>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 3. BACKPROP ================= -->
+      <section class="chapter" id="backprop">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">03</div>
+          <div>
+            <div class="kicker" data-i18n="c3Kicker">The chain rule, at scale</div>
+            <h2 data-i18n="c3Title">Backpropagation, one multiplication at a time</h2>
+            <p data-i18n="c3Lead">Gradient descent needs ∂L/∂w for every weight, and a network can have millions. <b>Backpropagation</b> gets all of them in a single backward sweep that costs about as much as the forward pass. Write the network as a <b>computational graph</b> of simple operations. The forward pass computes each node’s value. The backward pass starts from ∂L/∂L = 1 and walks the graph in reverse. Each node multiplies the gradient arriving from above by its own <b>local derivative</b> and passes it down. That is the chain rule, applied mechanically, and it is exactly what PyTorch’s <code>loss.backward()</code> does.</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>∂</i><span data-i18n="c3i1t">Chain rule</span></h4><p data-i18n="c3i1p">Gradient flowing into a node = upstream gradient × local derivative.</p><div class="math" data-tex="\frac{\partial L}{\partial x}=\frac{\partial L}{\partial y}\cdot\frac{\partial y}{\partial x}"></div></div>
+          <div class="idea"><h4><i>δ</i><span data-i18n="c3i2t">Error signal of a layer</span></h4><p data-i18n="c3i2p">δ is ∂L/∂z for each neuron. It travels backwards through the transposed weights.</p><div class="math" data-tex="\boldsymbol\delta^{(l)}=\big(W^{(l+1)\top}\boldsymbol\delta^{(l+1)}\big)\odot\varphi'(\mathbf z^{(l)})"></div></div>
+          <div class="idea"><h4><i>W</i><span data-i18n="c3i3t">Weight gradient</span></h4><p data-i18n="c3i3p">A weight’s gradient is the error at its output times the activation at its input.</p><div class="math" data-tex="\frac{\partial L}{\partial W^{(l)}_{ji}}=\delta^{(l)}_j\,a^{(l-1)}_i"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simGraph">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 3.1</div>
+              <h3 data-i18n="cgTitle">Computational graph: forward, then backward</h3>
+              <p class="sim-desc" data-i18n="cgDesc">One sigmoid neuron with squared loss, broken into elementary operations. Press <b>Next</b> to evaluate one node at a time. Values appear in blue on the way forward and gradients in pink on the way back. The panel shows the exact chain-rule product for every step. At the end, the analytic gradient is checked against a finite-difference estimate.</p>
+            </div>
+            <span class="badge">L = ½(σ(w₁x₁ + w₂x₂ + b) − y)²</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen h-xl"><canvas id="cgCanvas"></canvas></div>
+              <div class="formula live"><div class="f-item"><small id="cgStepLbl"></small><div class="math eq" id="cgEq"></div></div></div>
+            </div>
+            <aside class="panel">
+              <div class="cols cols-2 tight">
+                <div class="ctrl"><label><span>x₁</span><output id="cgX1Out"></output></label><input type="range" id="cgX1" min="-2" max="2" step="0.1" value="1" /></div>
+                <div class="ctrl"><label><span>w₁</span><output id="cgW1Out"></output></label><input type="range" id="cgW1" min="-2" max="2" step="0.1" value="0.5" /></div>
+                <div class="ctrl"><label><span>x₂</span><output id="cgX2Out"></output></label><input type="range" id="cgX2" min="-2" max="2" step="0.1" value="-1.5" /></div>
+                <div class="ctrl"><label><span>w₂</span><output id="cgW2Out"></output></label><input type="range" id="cgW2" min="-2" max="2" step="0.1" value="0.8" /></div>
+                <div class="ctrl"><label><span>b</span><output id="cgBOut"></output></label><input type="range" id="cgB" min="-2" max="2" step="0.1" value="0.3" /></div>
+                <div class="ctrl"><label><span data-i18n="targetY">target y</span><output id="cgYOut"></output></label><input type="range" id="cgY" min="0" max="1" step="1" value="1" /></div>
+              </div>
+              <div class="row">
+                <button class="btn small" id="cgPrev" data-i18n="prev">◀ Back</button>
+                <button class="btn primary" id="cgNext" data-i18n="next">Next ▶</button>
+                <button class="btn small" id="cgPlay" data-i18n="autoplay">Auto-play</button>
+                <button class="btn small" id="cgUpd" data-i18n="cgUpdate">Apply update (η = 1)</button>
+              </div>
+              <div class="readouts" id="cgRo"></div>
+              <div class="note" id="cgNote"></div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simBp">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 3.2</div>
+              <h3 data-i18n="bpTitle">Backpropagation through a real network</h3>
+              <p class="sim-desc" data-i18n="bpDesc">A 2 → 3 → 2 → 1 network learning XOR. <b>Forward</b> sends a wave of activations to the right. <b>Backward</b> sends the error signals δ back to the left, and each weight then lights up with its gradient. <b>Update</b> moves every weight a step downhill. Click any neuron or wire to see its exact numbers and formula.</p>
+            </div>
+            <span class="badge">∂L/∂wⱼᵢ = δⱼ · aᵢ</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen h-xl"><canvas id="bpNet"></canvas></div>
+              <div class="formula live"><div class="f-item"><small id="bpInfoLbl"></small><div class="math eq" id="bpEq"></div></div></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="sample">Training sample (x₁, x₂ → y)</div><div class="seg" id="bpSample"><button data-v="0">0,0 → 0</button><button data-v="1">0,1 → 1</button><button data-v="2" class="on">1,0 → 1</button><button data-v="3">1,1 → 0</button></div></div>
+              <div class="ctrl"><label><span data-i18n="lrLbl">learning rate η</span><output id="bpLrOut"></output></label><input type="range" id="bpLr" min="0.1" max="3" step="0.05" value="1" /></div>
+              <div class="row">
+                <button class="btn small" id="bpFwd" data-i18n="bpFwd">① Forward</button>
+                <button class="btn small" id="bpBwd" data-i18n="bpBwd">② Backward</button>
+                <button class="btn small" id="bpUpd" data-i18n="bpUpd">③ Update</button>
+              </div>
+              <div class="row">
+                <button class="btn primary" id="bpAuto" data-i18n="bpAuto">▶ Train on all 4 samples</button>
+                <button class="btn small" id="bpReset" data-i18n="reset">↺ Reset</button>
+              </div>
+              <div class="readouts" id="bpRo"></div>
+              <div class="screen h-sm"><span class="screen-label" data-i18n="bpMini">XOR output map</span><canvas id="bpMap"></canvas></div>
+            </aside>
+          </div>
+          <div class="note teal"><b data-i18n="tryIt">Try it:</b> <span data-i18n="bpTry">Run ①, ② and ③ several times on the same sample and watch its loss shrink. Then check whether the other samples got worse. That tug-of-war between examples is why we average gradients over a batch.</span></div>
+        </article>
+      </section>
+
+      <!-- ================= 4. MLP ================= -->
+      <section class="chapter" id="mlp">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">04</div>
+          <div>
+            <div class="kicker" data-i18n="c4Kicker">Stacking neurons</div>
+            <h2 data-i18n="c4Title">Multilayer perceptrons: hidden layers bend space</h2>
+            <p data-i18n="c4Lead">A single neuron can only draw a straight line. Put a <b>hidden layer</b> in front of it and the picture changes. Each hidden layer applies a linear map, which rotates, stretches and shifts the plane, and then a nonlinearity, which folds and squashes it. After enough of these transformations, classes that were tangled in the input become <b>linearly separable</b> in the hidden representation, and the last neuron only needs a straight line. This is <b>representation learning</b>, the core idea of deep learning. The <b>universal approximation theorem</b> guarantees that one wide enough hidden layer can approximate any continuous function. Depth makes that efficient.</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>h</i><span data-i18n="c4i1t">Layer = affine + nonlinearity</span></h4><p data-i18n="c4i1p">The same recipe repeated: a matrix multiply, a bias, an activation.</p><div class="math" data-tex="\mathbf a^{(l)}=\varphi\big(W^{(l)}\mathbf a^{(l-1)}+\mathbf b^{(l)}\big)"></div></div>
+          <div class="idea"><h4><i>∘</i><span data-i18n="c4i2t">Composition</span></h4><p data-i18n="c4i2p">A deep network is a composition of simple functions. Each layer re-describes the data for the next one.</p><div class="math" data-tex="f(\mathbf x)=f^{(L)}\circ\cdots\circ f^{(2)}\circ f^{(1)}(\mathbf x)"></div></div>
+          <div class="idea"><h4><i>∀</i><span data-i18n="c4i3t">Universal approximation</span></h4><p data-i18n="c4i3p">A sum of enough shifted, scaled activations can match any continuous target.</p><div class="math" data-tex="f(x)\approx\textstyle\sum_{k=1}^{N}v_k\,\varphi(w_kx+b_k)"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simWarp">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 4.1</div>
+              <h3 data-i18n="wpTitle">See the hidden layer untangle the data</h3>
+              <p class="sim-desc" data-i18n="wpDesc">A network with two hidden tanh neurons, so its hidden space is a plane we can draw. On the left is the input space with a grid. On the right, the grid and the points are carried through the hidden layer: first the linear map W¹x + b¹, then the tanh squashing. Train the network and drag the morph slider. The final neuron only ever draws a straight line in hidden space.</p>
+            </div>
+            <span class="badge">h = tanh(W¹x + b¹)</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="cols cols-2">
+                <div class="screen board-sm"><span class="screen-label" data-i18n="inputSpace">Input space x</span><canvas id="wpIn"></canvas></div>
+                <div class="screen board-sm"><span class="screen-label" id="wpHidLbl"></span><canvas id="wpHid"></canvas></div>
+              </div>
+              <div class="ctrl morph"><label><span data-i18n="morph">Morph: input → linear map → tanh</span><output id="wpTOut"></output></label><input type="range" id="wpT" min="0" max="2" step="0.01" value="2" /></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="dataset">Dataset</div><div class="seg" id="wpData"><button data-v="xor" class="on">XOR</button><button data-v="moons" data-i18n="dsMoons">moons</button><button data-v="bands" data-i18n="dsBands">two bands</button></div></div>
+              <div class="row">
+                <button class="btn primary" id="wpRun" data-i18n="train">▶ Train</button>
+                <button class="btn small" id="wpAnim" data-i18n="wpAnim">Animate morph</button>
+                <button class="btn small" id="wpReset" data-i18n="reset">↺ Reset</button>
+              </div>
+              <div class="readouts" id="wpRo"></div>
+              <div class="note" data-i18n="wpNote">Watch the grid lines. The linear map only rotates, stretches and shifts, and lines stay straight. tanh then bends them and squashes everything into the square (−1, 1)². That bending is what lets one straight cut in hidden space become a curved boundary in input space.</div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simPlay">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 4.2</div>
+              <h3 data-i18n="plTitle">Neural network playground</h3>
+              <p class="sim-desc" data-i18n="plDesc">Build your own network: add layers and neurons, pick the input features, activation, optimiser and regularisation, then train it live. Every neuron shows the function it computes over the plane. Hover over a neuron to enlarge its map, and hover over a wire to read its weight. The orange and blue tint of each wire is its sign, and its thickness is its size.</p>
+            </div>
+            <span class="badge" id="plBadge">2 → 4 → 4 → 1</span>
+          </div>
+          <div class="pl-top">
+            <div><div class="panel-title" data-i18n="dataset">Dataset</div><div class="seg" id="plData"><button data-v="circle" class="on" data-i18n="dsCircle">circle</button><button data-v="xor">XOR</button><button data-v="gauss" data-i18n="dsGauss">Gaussians</button><button data-v="spiral" data-i18n="dsSpiral">spiral</button><button data-v="moons" data-i18n="dsMoons">moons</button><button data-v="checker" data-i18n="dsChecker">checkerboard</button></div></div>
+            <div class="ctrl"><label><span data-i18n="noiseLbl2">noise</span><output id="plNoiseOut"></output></label><input type="range" id="plNoise" min="0" max="0.5" step="0.01" value="0.1" /></div>
+            <div class="ctrl"><label><span data-i18n="trainRatio">training share</span><output id="plRatioOut"></output></label><input type="range" id="plRatio" min="0.1" max="0.9" step="0.05" value="0.5" /></div>
+            <div class="row nomt">
+              <button class="btn primary" id="plRun" data-i18n="train">▶ Train</button>
+              <button class="btn small" id="plStep" data-i18n="step1">Step</button>
+              <button class="btn small" id="plReset" data-i18n="reset">↺ Reset</button>
+              <button class="btn small" id="plRegen" data-i18n="regen">🎲 New data</button>
+            </div>
+          </div>
+          <div class="pl-grid">
+            <div class="pl-net">
+              <div class="pl-feats" id="plFeats"></div>
+              <div class="pl-layers" id="plLayers"></div>
+              <div class="screen pl-net-screen"><canvas id="plNet"></canvas></div>
+            </div>
+            <div class="pl-out">
+              <div class="screen pl-out-screen"><span class="screen-label" id="plOutLbl"></span><canvas id="plOut"></canvas></div>
+              <div class="screen h-sm"><span class="screen-label" data-i18n="lossTT">Loss: training (solid) vs test (dashed)</span><canvas id="plCurve"></canvas></div>
+              <div class="toggles"><label class="toggle"><input type="checkbox" id="plShowTest" /><span data-i18n="showTest">show test points</span></label><label class="toggle"><input type="checkbox" id="plDisc" /><span data-i18n="discretize">discretise output</span></label></div>
+            </div>
+            <aside class="panel pl-panel">
+              <div class="ctrl"><label><span data-i18n="activation">Activation</span></label><select id="plAct"><option value="tanh">tanh</option><option value="relu">ReLU</option><option value="sigmoid">sigmoid</option><option value="leaky">Leaky ReLU</option><option value="gelu">GELU</option><option value="linear" data-i18n="linearOpt">linear (no activation)</option></select></div>
+              <div class="ctrl"><label><span data-i18n="optimizer">Optimiser</span></label><select id="plOpt"><option value="sgd">SGD</option><option value="momentum">Momentum</option><option value="adam" selected>Adam</option><option value="rmsprop">RMSProp</option></select></div>
+              <div class="ctrl"><label><span data-i18n="lrLbl">learning rate η</span><output id="plLrOut"></output></label><input type="range" id="plLr" min="-4" max="0" step="0.05" value="-1.7" /></div>
+              <div class="ctrl"><label><span data-i18n="batchLbl">batch size</span><output id="plBatchOut"></output></label><input type="range" id="plBatch" min="0" max="6" step="1" value="3" /></div>
+              <div class="ctrl"><label><span data-i18n="l2Lbl">L2 regularisation λ</span><output id="plL2Out"></output></label><input type="range" id="plL2" min="-5" max="-0.5" step="0.1" value="-5" /></div>
+              <div class="ctrl"><label><span data-i18n="dropLbl">dropout p</span><output id="plDropOut"></output></label><input type="range" id="plDrop" min="0" max="0.6" step="0.05" value="0" /></div>
+              <div class="readouts" id="plRo"></div>
+            </aside>
+          </div>
+          <div class="note teal"><b data-i18n="tryIt">Try it:</b> <span data-i18n="plTry">On the <b>circle</b>, remove every hidden layer and give the network the features x₁² and x₂². It is solved with no hidden layer at all, because the right features matter as much as depth. On the <b>spiral</b>, use only x₁ and x₂ and see how many layers and neurons you need. Set the activation to <b>linear</b> and nothing curves, however deep the network is.</span></div>
+        </article>
+
+        <article class="sim reveal" id="simUat">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 4.3</div>
+              <h3 data-i18n="uaTitle">Universal approximation: building a function from bumps</h3>
+              <p class="sim-desc" data-i18n="uaDesc">A single hidden layer with N neurons fits a 1-D target. The faint curves are the individual contributions vₖφ(wₖx + bₖ), and the bright curve is their sum. With ReLU you can see the fit become a piecewise-linear chain with one kink per neuron.</p>
+            </div>
+            <span class="badge">f(x) = Σ vₖ φ(wₖx + bₖ) + c</span>
+          </div>
+          <div class="studio">
+            <div class="stage"><div class="screen h-xl"><canvas id="uaPlot"></canvas></div></div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="target">Target function</div><div class="seg" id="uaTarget"><button data-v="sine" class="on" data-i18n="tSine">sine</button><button data-v="step" data-i18n="tStep">step</button><button data-v="bump" data-i18n="tBump">bumps</button><button data-v="abs">|x|·cos</button><button data-v="saw" data-i18n="tSaw">sawtooth</button></div></div>
+              <div><div class="panel-title" data-i18n="activation">Activation</div><div class="seg" id="uaAct"><button data-v="relu" class="on">ReLU</button><button data-v="tanh">tanh</button><button data-v="sigmoid">sigmoid</button></div></div>
+              <div class="ctrl"><label><span data-i18n="uaN">hidden neurons N</span><output id="uaNOut"></output></label><input type="range" id="uaN" min="1" max="60" step="1" value="8" /></div>
+              <div class="toggles"><label class="toggle"><input type="checkbox" id="uaParts" checked /><span data-i18n="showUnits">show each neuron</span></label></div>
+              <div class="row">
+                <button class="btn primary" id="uaRun" data-i18n="train">▶ Train</button>
+                <button class="btn small" id="uaReset" data-i18n="reset">↺ Reset</button>
+              </div>
+              <div class="readouts" id="uaRo"></div>
+              <div class="note" data-i18n="uaNote">The theorem says <i>enough</i> neurons can do it. It says nothing about how many you need or whether gradient descent will find the right weights. Try the step target with N = 3 and then N = 40.</div>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 5. DEEP ================= -->
+      <section class="chapter" id="deep">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">05</div>
+          <div>
+            <div class="kicker" data-i18n="c5Kicker">Making deep networks trainable</div>
+            <h2 data-i18n="c5Title">Softmax, initialisation, vanishing gradients and overfitting</h2>
+            <p data-i18n="c5Lead">Three practical problems appear as soon as networks get deep. <b>Outputs</b>: with many classes the last layer produces logits, which softmax turns into probabilities, and cross-entropy then gives a beautifully simple gradient. <b>Signal propagation</b>: every layer multiplies the signal by its weights and by the activation’s slope. Over many layers that product can <b>vanish</b> or <b>explode</b>. Careful initialisation (Xavier, He), ReLU, normalisation and residual connections are the fixes. <b>Generalisation</b>: a big network can memorise its training set. L2 weight decay, dropout and early stopping keep it honest.</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>p</i><span data-i18n="c5i1t">Softmax + cross-entropy</span></h4><p data-i18n="c5i1p">The gradient with respect to the logits is just “predicted − true”.</p><div class="math" data-tex="p_k=\frac{e^{z_k/T}}{\sum_j e^{z_j/T}},\quad \frac{\partial L}{\partial z_k}=p_k-y_k"></div></div>
+          <div class="idea"><h4><i>√</i><span data-i18n="c5i2t">He / Xavier initialisation</span></h4><p data-i18n="c5i2p">Scale random weights so each layer keeps its activations and gradients at the same variance.</p><div class="math" data-tex="W\sim\mathcal N\!\big(0,\tfrac{2}{n_{\text{in}}}\big)\ \text{(He)},\ \ \mathcal N\!\big(0,\tfrac{2}{n_{\text{in}}+n_{\text{out}}}\big)\ \text{(Xavier)}"></div></div>
+          <div class="idea"><h4><i>+</i><span data-i18n="c5i3t">Residual connection</span></h4><p data-i18n="c5i3p">Add the input back. The identity path carries gradients through any depth, which is how ResNets reach 100+ layers.</p><div class="math" data-tex="\mathbf a^{(l)}=\mathbf a^{(l-1)}+F\big(\mathbf a^{(l-1)}\big)"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simSoftmax">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 5.1</div>
+              <h3 data-i18n="smTitle">Softmax, temperature and cross-entropy</h3>
+              <p class="sim-desc" data-i18n="smDesc">Drag the logits, either with the sliders or straight on the bars. The probabilities always sum to 1. Temperature T sharpens or flattens them, the same knob used when sampling from language models. The pink bars are the gradient p − y that backpropagation sends into the network.</p>
+            </div>
+            <span class="badge">L = −log p_y</span>
+          </div>
+          <div class="studio">
+            <div class="stage"><div class="screen h-xl"><canvas id="smBars" class="grab"></canvas></div></div>
+            <aside class="panel">
+              <div id="smSliders"></div>
+              <div class="ctrl"><label><span data-i18n="tempLbl">temperature T</span><output id="smTOut"></output></label><input type="range" id="smT" min="-1.5" max="1.5" step="0.01" value="0" /></div>
+              <div><div class="panel-title" data-i18n="trueClass">True class y</div><div class="seg" id="smTrue"></div></div>
+              <div class="readouts" id="smRo"></div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simDepth">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 5.2</div>
+              <h3 data-i18n="dpTitle">Vanishing and exploding signals in a deep network</h3>
+              <p class="sim-desc" data-i18n="dpDesc">A random deep network, 48 neurons wide, gets a batch of 128 random inputs. The top panel shows the spread of activations in each layer, as a histogram per row from input to output. The bottom panel shows the gradient size that reaches each layer during backprop, on a log scale. The aim is flat bars, so that every layer learns at the same speed.</p>
+            </div>
+            <span class="badge">Var[a⁽ˡ⁾] ≈ Var[a⁽ˡ⁻¹⁾]</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen h-lg"><span class="screen-label" data-i18n="dpActLbl">Activation distribution per layer</span><canvas id="dpAct"></canvas></div>
+              <div class="screen h-md"><span class="screen-label" data-i18n="dpGradLbl">Gradient norm ‖∂L/∂W⁽ˡ⁾‖ per layer (log scale)</span><canvas id="dpGrad"></canvas></div>
+            </div>
+            <aside class="panel">
+              <div class="ctrl"><label><span data-i18n="depthLbl">depth (layers)</span><output id="dpLOut"></output></label><input type="range" id="dpL" min="2" max="40" step="1" value="20" /></div>
+              <div><div class="panel-title" data-i18n="activation">Activation</div><div class="seg" id="dpAct2"><button data-v="sigmoid">sigmoid</button><button data-v="tanh" class="on">tanh</button><button data-v="relu">ReLU</button></div></div>
+              <div><div class="panel-title" data-i18n="initLbl">Initialisation</div><div class="seg" id="dpInit"><button data-v="0.01" data-i18n="initSmall">tiny 0.01</button><button data-v="xavier" class="on">Xavier</button><button data-v="he">He</button><button data-v="1" data-i18n="initBig">N(0, 1)</button></div></div>
+              <div class="toggles"><label class="toggle"><input type="checkbox" id="dpRes" /><span data-i18n="residual">residual connections</span></label><label class="toggle"><input type="checkbox" id="dpNorm" /><span data-i18n="layerNorm">normalise each layer</span></label></div>
+              <div class="readouts" id="dpRo"></div>
+              <div class="note" id="dpNote"></div>
+            </aside>
+          </div>
+          <div class="note teal"><b data-i18n="tryIt">Try it:</b> <span data-i18n="dpTry">Sigmoid with Xavier init at depth 20: the gradient at layer 1 is thousands of times smaller than at the top, which is the 1990s vanishing gradient problem. Switch to ReLU and He, or tick <b>residual connections</b>, and the bars level out.</span></div>
+        </article>
+
+        <article class="sim reveal" id="simReg">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 5.3</div>
+              <h3 data-i18n="rgTitle">Overfitting, weight decay, dropout and early stopping</h3>
+              <p class="sim-desc" data-i18n="rgDesc">A big network (1 → 48 → 48 → 1) gets only a handful of noisy points. Without regularisation it threads every training point and wiggles wildly in between. Training loss keeps falling while test loss rises again. Add L2 or dropout and watch the gap close. The yellow marker on the curve is where early stopping would have halted.</p>
+            </div>
+            <span class="badge">L + λ‖W‖²</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen h-lg"><canvas id="rgFit"></canvas></div>
+              <div class="screen h-md"><span class="screen-label" data-i18n="lossTT">Loss: training (solid) vs test (dashed)</span><canvas id="rgCurve"></canvas></div>
+            </div>
+            <aside class="panel">
+              <div class="ctrl"><label><span data-i18n="l2Lbl">L2 regularisation λ</span><output id="rgL2Out"></output></label><input type="range" id="rgL2" min="-5" max="-1" step="0.1" value="-5" /></div>
+              <div class="ctrl"><label><span data-i18n="dropLbl">dropout p</span><output id="rgDropOut"></output></label><input type="range" id="rgDrop" min="0" max="0.5" step="0.05" value="0" /></div>
+              <div class="ctrl"><label><span data-i18n="nPts">training points</span><output id="rgNOut"></output></label><input type="range" id="rgN" min="6" max="60" step="1" value="12" /></div>
+              <div class="row">
+                <button class="btn primary" id="rgRun" data-i18n="train">▶ Train</button>
+                <button class="btn small" id="rgReset" data-i18n="reset">↺ Reset</button>
+                <button class="btn small" id="rgRegen" data-i18n="regen">🎲 New data</button>
+              </div>
+              <div class="readouts" id="rgRo"></div>
+              <div class="note" data-i18n="rgNote">More data is the best regulariser of all: drag the point count to 60 with λ = 0 and the wiggles mostly disappear on their own.</div>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 6. CNN ================= -->
+      <section class="chapter" id="cnn">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">06</div>
+          <div>
+            <div class="kicker" data-i18n="c6Kicker">Networks that see</div>
+            <h2 data-i18n="c6Title">Convolutional neural networks</h2>
+            <p data-i18n="c6Lead">An image of 28 × 28 pixels has 784 inputs, and a photo has millions. A fully connected layer would need a separate weight for every pixel and would have to learn the same edge detector again at every position. A <b>convolution</b> slides one small kernel of weights across the whole image instead. The same detector is used everywhere (<b>weight sharing</b>), and each output only looks at a small patch (<b>local connectivity</b>). Stacking convolutions, ReLUs and <b>pooling</b> builds a hierarchy. The first layer finds edges, the next finds strokes and corners, and later ones find parts and whole objects. Each unit’s <b>receptive field</b> grows with depth. A fully connected head finally maps these features to class scores.</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>⊛</i><span data-i18n="c6i1t">Convolution (really cross-correlation)</span></h4><p data-i18n="c6i1p">Each output is a dot product between the kernel and one patch of the input, plus a bias.</p><div class="math" data-tex="Y_{ij}=b+\textstyle\sum_{c}\sum_{u,v}K_{c,u,v}\,X_{c,\,si+u,\,sj+v}"></div></div>
+          <div class="idea"><h4><i>#</i><span data-i18n="c6i2t">Output size</span></h4><p data-i18n="c6i2p">Input size n, kernel k, padding p and stride s give the feature-map size.</p><div class="math" data-tex="n_{\text{out}}=\Big\lfloor\frac{n+2p-k}{s}\Big\rfloor+1"></div></div>
+          <div class="idea"><h4><i>▦</i><span data-i18n="c6i3t">Max pooling</span></h4><p data-i18n="c6i3p">Keep the strongest response in each window. This halves the resolution and adds a little shift invariance.</p><div class="math" data-tex="P_{ij}=\max_{(u,v)\in\text{window}}Y_{2i+u,\,2j+v}"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simConv">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.1</div>
+              <h3 data-i18n="cvTitle">Convolution, position by position</h3>
+              <p class="sim-desc" data-i18n="cvDesc">The yellow window slides over the input. At each position, the nine numbers under it are multiplied by the kernel and added up, giving one output pixel. Hover over the output to jump to any position. You can paint on the input, choose a kernel preset or type your own weights, and change stride and padding.</p>
+            </div>
+            <span class="badge" id="cvBadge"></span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="cols cols-3 cv-cols">
+                <div class="screen cv-screen"><span class="screen-label" data-i18n="cvIn">Input (paint on me)</span><canvas id="cvIn"></canvas></div>
+                <div class="cv-calc" id="cvCalc"></div>
+                <div class="screen cv-screen"><span class="screen-label" data-i18n="cvOut">Output feature map</span><canvas id="cvOut"></canvas></div>
+              </div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="image">Image</div><div class="seg" id="cvImg"><button data-v="digit" class="on" data-i18n="imgDigit">digit</button><button data-v="shapes" data-i18n="imgShapes">shapes</button><button data-v="grad" data-i18n="imgGrad">gradient</button><button data-v="blank" data-i18n="imgBlank">blank</button></div></div>
+              <div><div class="panel-title" data-i18n="kernel">Kernel</div><div class="seg" id="cvKer"><button data-v="vedge" class="on" data-i18n="kV">vertical edge</button><button data-v="hedge" data-i18n="kH">horizontal edge</button><button data-v="lap" data-i18n="kLap">outline</button><button data-v="blur" data-i18n="kBlur">blur</button><button data-v="sharp" data-i18n="kSharp">sharpen</button><button data-v="id" data-i18n="kId">identity</button></div></div>
+              <div class="kgrid" id="cvK"></div>
+              <div class="cols cols-2 tight">
+                <div><div class="panel-title" data-i18n="strideLbl">Stride</div><div class="seg" id="cvStride"><button data-v="1" class="on">1</button><button data-v="2">2</button></div></div>
+                <div><div class="panel-title" data-i18n="padLbl">Padding</div><div class="seg" id="cvPad"><button data-v="0" class="on">0</button><button data-v="1">1</button></div></div>
+              </div>
+              <div class="toggles"><label class="toggle"><input type="checkbox" id="cvRelu" /><span data-i18n="applyRelu">apply ReLU to output</span></label></div>
+              <div class="row">
+                <button class="btn primary" id="cvPlay" data-i18n="slide">▶ Slide</button>
+                <button class="btn small" id="cvStep" data-i18n="step1">Step</button>
+                <button class="btn small" id="cvAll" data-i18n="cvAll">Compute all</button>
+              </div>
+              <div class="readouts" id="cvRo"></div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simRf">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.2</div>
+              <h3 data-i18n="rfTitle">Pooling and the growing receptive field</h3>
+              <p class="sim-desc" data-i18n="rfDesc">Here a 1-D cut through a CNN is drawn as rows of units, with the input at the bottom. Hover over any unit to light up every input pixel it can see. Each 3-wide convolution adds 2 to the receptive field, and each 2× pooling doubles the step of every layer after it. Below, a feature map goes through ReLU, then max-pooling and average-pooling.</p>
+            </div>
+            <span class="badge">r ← r + (k − 1)·j,  j ← j·s</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen h-lg"><canvas id="rfCanvas"></canvas></div>
+              <div class="screen h-md"><canvas id="poolCanvas"></canvas></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="arch">Architecture</div><div class="seg seg-col" id="rfArch"><button data-v="c3c3c3" class="on">conv3 · conv3 · conv3</button><button data-v="c3p2c3p2">conv3 · pool2 · conv3 · pool2</button><button data-v="c5c5">conv5 · conv5</button><button data-v="dil">conv3 · conv3 (dil 2) · conv3 (dil 4)</button></div></div>
+              <div class="readouts" id="rfRo"></div>
+              <div class="row"><button class="btn small" id="poolNew" data-i18n="poolNew">🎲 New feature map</button></div>
+              <div class="note" data-i18n="rfNote">Two stacked 3×3 convolutions see 5×5 with 18 weights, while one 5×5 kernel needs 25. Stacking small kernels gives the same view with fewer weights and an extra nonlinearity, which is the main idea behind VGG.</div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simCnn">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.3</div>
+              <h3 data-i18n="cnTitle">CNN explainer: train a digit recogniser, then look inside</h3>
+              <p class="sim-desc" data-i18n="cnDesc">A real CNN (conv 3×3 ×6 → ReLU → pool → conv 3×3 ×12 → ReLU → pool → dense 10 → softmax, 3,730 weights) trains right here on thousands of digits rendered from fonts with random distortions. Draw a digit and every feature map updates live. Click any map to open its computation below. For a second-layer map you will see all six input channels, each convolved with its own kernel, summed, biased and passed through ReLU.</p>
+            </div>
+            <span class="badge" id="cnBadge"></span>
+          </div>
+          <div class="cn-top">
+            <div class="cn-pad-col">
+              <div class="screen cn-pad"><span class="screen-label" data-i18n="cnDraw">Draw a digit 0–9</span><canvas id="cnPad"></canvas></div>
+              <div class="row nomt">
+                <button class="btn small" id="cnClear" data-i18n="clear">Clear</button>
+                <button class="btn small" id="cnSample" data-i18n="cnSample">🎲 Test sample</button>
+              </div>
+            </div>
+            <div class="screen cn-net"><canvas id="cnNet"></canvas></div>
+          </div>
+          <div class="studio cn-bottom">
+            <div class="stage">
+              <div class="screen cn-detail"><span class="screen-label" id="cnDetLbl"></span><canvas id="cnDetail"></canvas></div>
+              <div class="formula live"><div class="f-item math eq" id="cnEq"></div></div>
+            </div>
+            <aside class="panel">
+              <div class="row">
+                <button class="btn primary" id="cnTrain" data-i18n="cnTrainBtn">▶ Train</button>
+                <button class="btn small" id="cnReset" data-i18n="reset">↺ Reset</button>
+              </div>
+              <div class="cn-prog"><i id="cnProg"></i></div>
+              <div class="readouts" id="cnRo"></div>
+              <div class="panel-title" data-i18n="cnFilters">Learned first-layer kernels</div>
+              <div class="screen h-sm"><canvas id="cnFilt"></canvas></div>
+              <div class="note" data-i18n="cnNote">Fresh weights are random noise. After a few hundred steps the first-layer kernels turn into stroke and edge detectors, and the test accuracy passes 90%.</div>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 7. BEYOND ================= -->
+      <section class="chapter" id="beyond">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">07</div>
+          <div>
+            <div class="kicker" data-i18n="c7Kicker">Sequences and context</div>
+            <h2 data-i18n="c7Title">Recurrent networks and attention</h2>
+            <p data-i18n="c7Lead">Text, speech and time series arrive as <b>sequences</b>. A <b>recurrent neural network</b> reads them one step at a time and carries a hidden state forward. It applies the same weights at every step, so it is weight sharing again, this time across time instead of space. Backpropagation through time multiplies by the recurrent weight once per step, and long sequences hit the vanishing gradient problem in its purest form. <b>LSTMs</b> add gated, additive memory to fix that. <b>Attention</b> drops recurrence altogether. Every token looks directly at every other token and takes a weighted average of what it finds, with weights from a softmax of query–key similarities. Stacked attention plus MLPs is the <b>Transformer</b>.</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>↻</i><span data-i18n="c7i1t">Vanilla RNN</span></h4><p data-i18n="c7i1p">New state = squash(old state through W, plus new input through U).</p><div class="math" data-tex="\mathbf h_t=\tanh\big(W\mathbf h_{t-1}+U\mathbf x_t+\mathbf b\big)"></div></div>
+          <div class="idea"><h4><i>c</i><span data-i18n="c7i2t">LSTM cell state</span></h4><p data-i18n="c7i2p">An additive memory lane controlled by a forget gate f lets gradients survive many steps.</p><div class="math" data-tex="\mathbf c_t=\mathbf f_t\odot\mathbf c_{t-1}+\mathbf i_t\odot\tilde{\mathbf c}_t"></div></div>
+          <div class="idea"><h4><i>QK</i><span data-i18n="c7i3t">Scaled dot-product attention</span></h4><p data-i18n="c7i3p">Similarity of queries and keys decides how much of each value to mix in.</p><div class="math" data-tex="\mathrm{Attn}(Q,K,V)=\mathrm{softmax}\!\Big(\frac{QK^\top}{\sqrt{d}}\Big)V"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simRnn">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 7.1</div>
+              <h3 data-i18n="rnTitle">Backpropagation through time</h3>
+              <p class="sim-desc" data-i18n="rnDesc">An RNN unrolled over T steps reads one pulse at t = 1 followed by noise. The top row shows the hidden state at each step, and the bottom row shows how much of the loss gradient at the last step gets back to each earlier step (log scale). With the gated cell, memory flows through c_t = f·c_{t−1} + …, so the gradient is multiplied by f instead of by w·tanh′.</p>
+            </div>
+            <span class="badge">∂h_T/∂h_t = Π w·tanh′(·)</span>
+          </div>
+          <div class="studio">
+            <div class="stage"><div class="screen h-xl"><canvas id="rnCanvas"></canvas></div></div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="cell">Cell</div><div class="seg" id="rnCell"><button data-v="rnn" class="on" data-i18n="cellRnn">vanilla RNN</button><button data-v="gated" data-i18n="cellGated">gated (LSTM-style)</button></div></div>
+              <div class="ctrl" id="rnWCtrl"><label><span data-i18n="rnW">recurrent weight w</span><output id="rnWOut"></output></label><input type="range" id="rnW" min="0.2" max="2.5" step="0.01" value="0.9" /></div>
+              <div class="ctrl" id="rnFCtrl"><label><span data-i18n="rnF">forget gate f</span><output id="rnFOut"></output></label><input type="range" id="rnF" min="0.5" max="1" step="0.005" value="0.97" /></div>
+              <div class="ctrl"><label><span data-i18n="rnT">sequence length T</span><output id="rnTOut"></output></label><input type="range" id="rnT" min="5" max="60" step="1" value="30" /></div>
+              <div class="readouts" id="rnRo"></div>
+              <div class="note" data-i18n="rnNote">With w &lt; 1 the gradient shrinks geometrically, and with w &gt; 1 (plus saturation) it either explodes or dies in flat tanh regions. Gradient clipping handles the explosions. Gates handle the vanishing.</div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simAttn">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 7.2</div>
+              <h3 data-i18n="atTitle">Self-attention, token by token</h3>
+              <p class="sim-desc" data-i18n="atDesc">Click a word to make it the query. Arcs show how much it attends to every other word, and the matrix shows all query–key pairs at once. The right panel draws the 2-D query and key vectors of the current head. Drag any key arrow and watch the attention weights change: the score is just a dot product, scaled and passed through softmax.</p>
+            </div>
+            <span class="badge">αᵢⱼ = softmax(qᵢ·kⱼ / √d)</span>
+          </div>
+          <div class="at-tokens" id="atTokens"></div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen h-sm2"><canvas id="atArcs"></canvas></div>
+              <div class="cols cols-2">
+                <div class="screen board-sm"><span class="screen-label" data-i18n="atMat">Attention matrix (rows = queries)</span><canvas id="atMat"></canvas></div>
+                <div class="screen board-sm"><span class="screen-label" data-i18n="atVec">Query and keys (drag the keys)</span><canvas id="atVec" class="grab"></canvas></div>
+              </div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="head">Head</div><div class="seg" id="atHead"><button data-v="0" class="on" data-i18n="head1">head 1 · who is “it”?</button><button data-v="1" data-i18n="head2">head 2 · previous word</button></div></div>
+              <div class="ctrl"><label><span data-i18n="sharp">sharpness 1/√d</span><output id="atSOut"></output></label><input type="range" id="atS" min="0.2" max="4" step="0.05" value="1.6" /></div>
+              <div class="toggles"><label class="toggle"><input type="checkbox" id="atCausal" /><span data-i18n="causal">causal mask (GPT-style)</span></label></div>
+              <div class="readouts" id="atRo"></div>
+              <div class="note" data-i18n="atNote">Real Transformers run many heads in parallel, each with its own learned W_Q, W_K and W_V projections. One may track syntax, another position, another coreference. Their outputs are concatenated and mixed.</div>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 8. MAP ================= -->
+      <section class="chapter" id="map">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">08</div>
+          <div>
+            <div class="kicker" data-i18n="c8Kicker">Where to go next</div>
+            <h2 data-i18n="c8Title">The map of architectures, a cheat sheet and a study path</h2>
+            <p data-i18n="c8Lead">Every architecture below is built from pieces you have now used: weighted sums, nonlinearities, losses, gradients, weight sharing, gating and attention. What changes is the <b>inductive bias</b>, meaning the assumptions about the data built into the wiring.</p>
+          </div>
+        </div>
+        <div class="arch-cards reveal" id="simMap">
+          <div class="arch"><b>MLP</b><span data-i18n="a1">Fully connected layers. Tabular data, small problems, and the “MLP block” inside every Transformer.</span></div>
+          <div class="arch"><b>CNN · ResNet</b><span data-i18n="a2">Local, shared kernels plus residual shortcuts. Images, audio spectrograms, any grid-structured signal.</span></div>
+          <div class="arch"><b>RNN · LSTM · GRU</b><span data-i18n="a3">A hidden state carried through time with gates. Streaming speech, sensors, small sequence models.</span></div>
+          <div class="arch"><b>Transformer</b><span data-i18n="a4">Self-attention plus MLPs, normalisation and residuals. Language models, ViT for images, Whisper for speech.</span></div>
+          <div class="arch"><b>Autoencoder · VAE</b><span data-i18n="a5">Compress to a bottleneck, then reconstruct. Representation learning, anomaly detection, latent spaces.</span></div>
+          <div class="arch"><b>GAN</b><span data-i18n="a6">A generator and a discriminator play a minimax game. Sharp image synthesis and adversarial anomaly detection.</span></div>
+          <div class="arch"><b>Diffusion</b><span data-i18n="a7">Learn to undo gradual noise, one small step at a time. State-of-the-art image, audio and video generation.</span></div>
+          <div class="arch"><b>GNN</b><span data-i18n="a8">Message passing along the edges of a graph. Molecules, social and road networks, recommendation.</span></div>
+        </div>
+
+        <article class="sim reveal" id="simCheat">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="cheatTag">Cheat sheet</span></div>
+              <h3 data-i18n="cheatTitle">Formulas and rules of thumb</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="cheat">
+              <thead><tr><th data-i18n="thTopic">Topic</th><th data-i18n="thFormula">Formula</th><th data-i18n="thRule">Rule of thumb</th></tr></thead>
+              <tbody>
+                <tr><td><b data-i18n="ch1">Neuron</b></td><td><span class="math" data-tex="a=\varphi(\mathbf w^\top\mathbf x+b)"></span></td><td data-i18n="ch1r">Bias = shifted threshold. A linear boundary per neuron.</td></tr>
+                <tr><td><b data-i18n="ch2">Hidden activation</b></td><td><span class="math" data-tex="\mathrm{ReLU}(z)=\max(0,z)"></span></td><td data-i18n="ch2r">ReLU or GELU by default. Avoid sigmoid in hidden layers of deep networks.</td></tr>
+                <tr><td><b data-i18n="ch3">Binary output</b></td><td><span class="math" data-tex="p=\sigma(z),\ L=-y\log p-(1-y)\log(1-p)"></span></td><td data-i18n="ch3r">Sigmoid plus binary cross-entropy. Use BCEWithLogits for numerical stability.</td></tr>
+                <tr><td><b data-i18n="ch4">Multi-class output</b></td><td><span class="math" data-tex="\mathbf p=\mathrm{softmax}(\mathbf z),\ \partial L/\partial\mathbf z=\mathbf p-\mathbf y"></span></td><td data-i18n="ch4r">Softmax plus cross-entropy. Feed raw logits to the loss.</td></tr>
+                <tr><td><b data-i18n="ch5">Regression output</b></td><td><span class="math" data-tex="L=\tfrac12\|\hat{\mathbf y}-\mathbf y\|^2"></span></td><td data-i18n="ch5r">Linear output plus MSE, or Huber when there are outliers.</td></tr>
+                <tr><td><b data-i18n="ch6">Backprop</b></td><td><span class="math" data-tex="\boldsymbol\delta^{(l)}=(W^{(l+1)\top}\boldsymbol\delta^{(l+1)})\odot\varphi'(\mathbf z^{(l)})"></span></td><td data-i18n="ch6r">Check gradients numerically when you write your own layers.</td></tr>
+                <tr><td><b data-i18n="ch7">Optimiser</b></td><td><span class="math" data-tex="\text{Adam: }\eta\approx10^{-3},\ \beta=(0.9,0.999)"></span></td><td data-i18n="ch7r">Adam or AdamW to start. SGD with momentum and a schedule for the last bit of accuracy.</td></tr>
+                <tr><td><b data-i18n="ch8">Learning rate</b></td><td><span class="math" data-tex="\eta_t\ \text{warm-up}\rightarrow\text{cosine decay}"></span></td><td data-i18n="ch8r">The first knob to tune. Sweep it on a log scale.</td></tr>
+                <tr><td><b data-i18n="ch9">Initialisation</b></td><td><span class="math" data-tex="\mathrm{Var}(W)=2/n_{\text{in}}\ \text{(He, ReLU)}"></span></td><td data-i18n="ch9r">He for ReLU, Xavier for tanh. Never all zeros, or every neuron stays identical.</td></tr>
+                <tr><td><b data-i18n="ch10">Regularisation</b></td><td><span class="math" data-tex="L+\lambda\|W\|^2,\ \text{dropout }p"></span></td><td data-i18n="ch10r">Weight decay, dropout, data augmentation, early stopping. More data beats them all.</td></tr>
+                <tr><td><b data-i18n="ch11">Convolution</b></td><td><span class="math" data-tex="n_{\text{out}}=\lfloor (n+2p-k)/s\rfloor+1"></span></td><td data-i18n="ch11r">3×3 kernels with padding 1 keep the size. Pool or use stride 2 to downsample.</td></tr>
+                <tr><td><b data-i18n="ch12">Attention</b></td><td><span class="math" data-tex="\mathrm{softmax}(QK^\top/\sqrt d)V"></span></td><td data-i18n="ch12r">Cost grows with sequence length squared. Positions must be added explicitly.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simPath">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="pathTag">Study path</span></div>
+              <h3 data-i18n="pathTitle">A recommended route through the material</h3>
+            </div>
+          </div>
+          <ol class="path">
+            <li><b data-i18n="p1t">Intuition first (week 1)</b><span data-i18n="p1d">Chapters 1–3 of this lab, alongside 3Blue1Brown’s “Neural networks” video series. Aim to be able to explain what a gradient of the loss means, out loud and without equations.</span></li>
+            <li><b data-i18n="p2t">Write backprop yourself (week 2)</b><span data-i18n="p2d">Build a scalar autograd engine in about 100 lines of Python, as in Andrej Karpathy’s micrograd lecture (“Neural Networks: Zero to Hero”). Then train a 2-layer MLP on the playground datasets and compare with simulator 4.2.</span></li>
+            <li><b data-i18n="p3t">Vectorise and use a framework (week 3)</b><span data-i18n="p3d">Rewrite the MLP with NumPy matrices, then with PyTorch (torch.nn, autograd, DataLoader). Train on MNIST and reproduce the gradient check of simulator 3.1 with torch.autograd.gradcheck.</span></li>
+            <li><b data-i18n="p4t">Training craft (week 4)</b><span data-i18n="p4d">Learning-rate sweeps, initialisation, BatchNorm, dropout, weight decay and early stopping. Use chapter 5 here and the “Practical methodology” chapter of Goodfellow, Bengio &amp; Courville, Deep Learning.</span></li>
+            <li><b data-i18n="p5t">Convolutional networks (weeks 5–6)</b><span data-i18n="p5d">Stanford CS231n notes on convolution and receptive fields. Then train a small CNN and a ResNet-18 on CIFAR-10, and visualise their filters as in simulator 6.3.</span></li>
+            <li><b data-i18n="p6t">Sequences and Transformers (weeks 7–8)</b><span data-i18n="p6d">Read Olah’s “Understanding LSTM networks” and Alammar’s “The Illustrated Transformer”, then build a character-level GPT following Karpathy’s “Let’s build GPT”. The online book Dive into Deep Learning (d2l.ai) covers all of it with runnable code.</span></li>
+            <li><b data-i18n="p7t">Robustness and trust (next)</b><span data-i18n="p7d">How small input perturbations fool networks, and how adversarial training defends against them. Continue with the Trustworthy ML track on this site.</span></li>
+          </ol>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>NN Lab</h4>
+          <p data-i18n="footerAbout">An interactive companion for learning neural networks: neurons, gradient descent, backpropagation, MLPs, deep training, CNNs, RNNs and attention, all implemented from scratch in the browser.</p>
+          <p style="margin-top:10px"><a href="../index.html#apps" data-i18n="backHome">← Back to all simulators</a> · <a href="../ml-lab/" data-i18n="mlLab">ML Lab</a> · <a href="../unsupervised-lab/" data-i18n="unsupLab">Unsupervised Lab</a> · <a href="../signal-lab/" data-i18n="signalLab">Signal Lab</a></p>
+        </div>
+        <div>
+          <p data-i18n="providedBy">Provided by</p>
+          <h4 data-i18n="authorName">Mohammad Khalooei</h4>
+          <div class="footer-links">
+            <a href="mailto:mohammad.khalooei@sharif.edu">mohammad.khalooei@sharif.edu</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 Mohammad Khalooei · NN Lab</p>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="nn.js?v=20261212a"></script>
+  <script defer src="i18n.js?v=20261212a"></script>
+  <script defer src="ui.js?v=20261212a"></script>
+  <script defer src="sims1.js?v=20261212a"></script>
+  <script defer src="sims2.js?v=20261212a"></script>
+  <script defer src="sims3.js?v=20261212a"></script>
+  <script defer src="main.js?v=20261212a"></script>
+</body>
+</html>
