@@ -212,7 +212,8 @@
    * Layout of every feature map is [channel][row][col], stored flat. */
   class TinyCNN {
     constructor(o = {}) {
-      this.C1 = o.c1 || 6; this.C2 = o.c2 || 12; this.K = 3; this.N = 10;
+      this.C1 = o.c1 || 6; this.C2 = o.c2 || 12; this.K = 3; this.N = o.n || 10;
+      this.frozen = false; // when true only the dense head receives gradients (feature extraction)
       this.H0 = 28; this.H1 = 26; this.P1 = 13; this.H2 = 11; this.P2 = 5;
       this.D = this.C2 * this.P2 * this.P2;
       this.seed = o.seed || 7;
@@ -272,6 +273,8 @@
         const ro = n * D;
         for (let i = 0; i < D; i++) { gd[ro + i] += dl[n] * f.p2[i]; dp2[i] += dl[n] * this.wd[ro + i]; }
       }
+      const loss = -Math.log(Math.max(1e-7, f.probs[label]));
+      if (this.frozen) return loss;
       const dr2 = new Float32Array(f.r2.length);
       for (let i = 0; i < D; i++) dr2[f.a2[i]] += dp2[i];
       const dp1 = new Float32Array(f.p1.length);
@@ -300,25 +303,30 @@
         gb1[c] += d;
         for (let u = 0; u < K; u++) for (let v = 0; v < K; v++) g1[c * 9 + u * K + v] += d * f.x[(i + u) * H0 + j + v];
       }
-      return -Math.log(Math.max(1e-7, f.probs[label]));
+      return loss;
     }
     /* Adam step using the mean of accumulated gradients */
-    step(batch, lr = 0.002) {
+    /* lrMul: optional learning-rate factor per parameter group [w1, b1, w2, b2, wd, bd]; 0 = frozen */
+    step(batch, lr = 0.002, lrMul = null) {
       const b1 = 0.9, b2 = 0.999, k = 1 / batch;
       this.params.forEach((p, q) => {
-        const g = this.grads[q], s = this.state[q];
+        const g = this.grads[q], s = this.state[q], m = lrMul ? lrMul[q] : this.frozen && q < 4 ? 0 : 1;
+        if (m === 0) { g.fill(0); return; }
+        const eta = lr * m;
         s.t++;
         const c1 = 1 - Math.pow(b1, s.t), c2 = 1 - Math.pow(b2, s.t);
         for (let i = 0; i < p.length; i++) {
           const gi = g[i] * k;
           s.m[i] = b1 * s.m[i] + (1 - b1) * gi;
           s.v[i] = b2 * s.v[i] + (1 - b2) * gi * gi;
-          p[i] -= (lr * s.m[i] / c1) / (Math.sqrt(s.v[i] / c2) + 1e-8);
+          p[i] -= (eta * s.m[i] / c1) / (Math.sqrt(s.v[i] / c2) + 1e-8);
           g[i] = 0;
         }
       });
     }
   }
+  /* copy the convolutional backbone (not the head) from another TinyCNN */
+  TinyCNN.prototype.copyBackbone = function (src) { this.w1.set(src.w1); this.b1.set(src.b1); this.w2.set(src.w2); this.b2.set(src.b2); return this; };
   function pool(src, C, H, P, dst, arg) {
     for (let c = 0; c < C; c++) for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) {
       let best = -Infinity, bi = 0;

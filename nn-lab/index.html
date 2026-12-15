@@ -10,8 +10,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1629'/%3E%3Cg stroke='%237798ff' stroke-width='1.6'%3E%3Cpath d='M8 9 16 16 8 23M16 16 24 16'/%3E%3C/g%3E%3Ccircle cx='8' cy='9' r='3' fill='%2345d9f5'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%23ff5d9e'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23ffcb57'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%2346e4b0'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/fonts/fonts.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
-  <link rel="stylesheet" href="../ml-lab/style.css?v=20261212a" />
-  <link rel="stylesheet" href="style.css?v=20261212a" />
+  <link rel="stylesheet" href="../ml-lab/style.css?v=20261215b" />
+  <link rel="stylesheet" href="style.css?v=20261215b" />
 </head>
 <body>
   <header class="topbar">
@@ -24,8 +24,9 @@
         <a href="#mlp"><b>4</b><span data-i18n="nav4">MLP</span></a>
         <a href="#deep"><b>5</b><span data-i18n="nav5">Deep training</span></a>
         <a href="#cnn"><b>6</b><span data-i18n="nav6">CNN</span></a>
-        <a href="#beyond"><b>7</b><span data-i18n="nav7">RNN · Attention</span></a>
-        <a href="#map"><b>8</b><span data-i18n="nav8">Map</span></a>
+        <a href="#transfer"><b>7</b><span data-i18n="nav7t">Transfer</span></a>
+        <a href="#beyond"><b>8</b><span data-i18n="nav7">RNN · Attention</span></a>
+        <a href="#map"><b>9</b><span data-i18n="nav8">Map</span></a>
       </nav>
       <div class="lab-switch" role="group" aria-label="Labs">
         <a href="../ml-lab/" data-i18n="swSup">Supervised</a><a href="../unsupervised-lab/" data-i18n="swUnsup">Unsupervised</a><a class="on" aria-current="page" data-i18n="swNn">Neural</a>
@@ -38,7 +39,7 @@
   <nav class="side-nav" id="sideNav" aria-label="Simulator guide">
     <button type="button" class="sn-arrow" id="snPrev" aria-label="Previous simulator"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
     <div class="sn-items" id="snItems">
-      <a href="#neuron">1</a><a href="#learning">2</a><a href="#backprop">3</a><a href="#mlp">4</a><a href="#deep">5</a><a href="#cnn">6</a><a href="#beyond">7</a><a href="#map">8</a>
+      <a href="#neuron">1</a><a href="#learning">2</a><a href="#backprop">3</a><a href="#mlp">4</a><a href="#deep">5</a><a href="#cnn">6</a><a href="#transfer">7</a><a href="#beyond">8</a><a href="#map">9</a>
     </div>
     <span class="sn-cur" id="snCur">—</span>
     <button type="button" class="sn-arrow" id="snNext" aria-label="Next simulator"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -51,7 +52,7 @@
       <div class="wrap">
         <div class="eyebrow"><span class="pulse"></span><span data-i18n="heroEyebrow">Interactive neural network course</span></div>
         <h1 data-i18n="heroTitle">From one neuron to <em>deep networks</em>, step by step.</h1>
-        <p class="lead" data-i18n="heroLead">Start with a single artificial neuron and turn its knobs by hand. Then watch it learn by gradient descent, step through backpropagation one chain-rule multiplication at a time, and see hidden layers bend space until the classes come apart. After that, train deep networks and find out why they vanish, explode or overfit. Slide a convolution kernel across an image, train a real CNN on digits right here, and open up every feature map. The last stop is recurrence and attention. Every number on this page is computed live in your browser, by code written from scratch.</p>
+        <p class="lead" data-i18n="heroLead">Start with a single artificial neuron and turn its knobs by hand. Then watch it learn by gradient descent, step through backpropagation one chain-rule multiplication at a time, and see hidden layers bend space until the classes come apart. After that, train deep networks and find out why they vanish, explode or overfit. Slide a convolution kernel across an image, train a real CNN on digits right here, and open up every feature map. Then reuse a pretrained network with transfer learning. The last stop is recurrence and attention. Every number on this page is computed live in your browser, by code written from scratch.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#neuron" data-i18n="heroStart">Start with one neuron →</a>
           <a class="btn" href="#backprop" data-i18n="heroBp">Backprop, step by step</a>
@@ -63,15 +64,16 @@
           <a href="mailto:mohammad.khalooei@sharif.edu">mohammad.khalooei@sharif.edu</a>
           <span>🖱 <span data-i18n="heroTip">Tip: most diagrams react to dragging, clicking and hovering</span></span>
         </div>
-        <ol class="roadmap roadmap-8">
+        <ol class="roadmap roadmap-9">
           <li><a href="#neuron"><b>01</b><span data-i18n="rm1">The artificial neuron</span></a></li>
           <li><a href="#learning"><b>02</b><span data-i18n="rm2">Loss &amp; gradient descent</span></a></li>
           <li><a href="#backprop"><b>03</b><span data-i18n="rm3">Backpropagation</span></a></li>
           <li><a href="#mlp"><b>04</b><span data-i18n="rm4">Multilayer perceptrons</span></a></li>
           <li><a href="#deep"><b>05</b><span data-i18n="rm5">Training deep networks</span></a></li>
           <li><a href="#cnn"><b>06</b><span data-i18n="rm6">Convolutional networks</span></a></li>
-          <li><a href="#beyond"><b>07</b><span data-i18n="rm7">Recurrence &amp; attention</span></a></li>
-          <li><a href="#map"><b>08</b><span data-i18n="rm8">Map, cheat sheet, next steps</span></a></li>
+          <li><a href="#transfer"><b>07</b><span data-i18n="rm7t">Transfer learning</span></a></li>
+          <li><a href="#beyond"><b>08</b><span data-i18n="rm7">Recurrence &amp; attention</span></a></li>
+          <li><a href="#map"><b>09</b><span data-i18n="rm8">Map, cheat sheet, next steps</span></a></li>
         </ol>
       </div>
     </section>
@@ -519,6 +521,35 @@
             </aside>
           </div>
         </article>
+
+        <article class="sim reveal" id="simDrop">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 5.4</div>
+              <h3 data-i18n="drTitle">Dropout, step by step: MLP neurons and CNN feature maps</h3>
+              <p class="sim-desc" data-i18n="drDesc">During training, dropout switches off every hidden unit independently with probability <b>p</b>, a new random choice for every mini-batch. The survivors are scaled up by 1/(1 − p), so the expected signal stays the same. No unit can rely on one particular partner, so the network learns redundant, robust features; it is like training a huge ensemble of thinned networks that share weights. At test time all units are on and nothing is scaled. Press <b>New mask</b> to see the next mini-batch, then switch to the CNN views.</p>
+            </div>
+            <span class="badge">h̃ = r ⊙ h / (1 − p)</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen dr-screen"><canvas id="drCanvas"></canvas></div>
+              <div class="st-say" id="drSay"></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="drViewLbl">Where</div><div class="seg seg-col" id="drView"><button data-v="mlp" class="on" data-i18n="drVMlp">MLP: hidden neurons</button><button data-v="cnnpx" data-i18n="drVPx">CNN: single pixels (Dropout)</button><button data-v="cnnch" data-i18n="drVCh">CNN: whole feature maps (Dropout2d)</button></div></div>
+              <div><div class="panel-title" data-i18n="drModeT">Mode</div><div class="seg" id="drMode"><button data-v="train" class="on" data-i18n="drTrain">training</button><button data-v="test" data-i18n="drTestB">test</button></div></div>
+              <div class="ctrl"><label><span data-i18n="drPLbl">drop probability p</span><output id="drPOut"></output></label><input type="range" id="drP" min="0" max="0.8" step="0.05" value="0.5" /></div>
+              <div class="row">
+                <button class="btn primary" id="drNew" data-i18n="drNewBtn">🎲 New mask</button>
+                <button class="btn small" id="drPlay" data-i18n="autoplay">Auto-play</button>
+                <button class="btn small" id="drMcBtn" data-i18n="drMcBtn">Average 400 masks</button>
+              </div>
+              <div class="readouts" id="drRo"></div>
+              <div class="note" data-i18n="drNote">In PyTorch: <code>nn.Dropout(p=0.5)</code> between dense layers, <code>nn.Dropout2d</code> for feature maps. Call <code>model.train()</code> while training and <code>model.eval()</code> before testing, otherwise dropout stays on. Simulator 5.3 shows its effect on overfitting.</div>
+            </aside>
+          </div>
+        </article>
       </section>
 
       <!-- ================= 6. CNN ================= -->
@@ -537,14 +568,51 @@
           <div class="idea"><h4><i>▦</i><span data-i18n="c6i3t">Max pooling</span></h4><p data-i18n="c6i3p">Keep the strongest response in each window. This halves the resolution and adds a little shift invariance.</p><div class="math" data-tex="P_{ij}=\max_{(u,v)\in\text{window}}Y_{2i+u,\,2j+v}"></div></div>
         </div>
 
-        <article class="sim reveal" id="simConv">
+        <article class="sim reveal" id="simStep">
           <div class="sim-head">
             <div>
               <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.1</div>
+              <h3 data-i18n="stTitle">Stride, padding and pooling, step by step</h3>
+              <p class="sim-desc" data-i18n="stDesc">Press <b>Next</b> and follow the lesson one step at a time: the input, the zero padding, the kernel, the output-size formula, and then every position of the sliding window with its full calculation. Change the stride, padding, kernel size or operation (convolution, max pooling, average pooling) at any time and step through again.</p>
+            </div>
+            <span class="badge" id="stBadge" dir="ltr"></span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen st-screen"><canvas id="stCanvas"></canvas></div>
+              <div class="st-nav">
+                <button class="btn small" id="stPrev" data-i18n="prev">◀ Back</button>
+                <span class="st-count" id="stCount" dir="ltr"></span>
+                <button class="btn primary" id="stNext" data-i18n="next">Next ▶</button>
+                <button class="btn small" id="stPlay" data-i18n="autoplay">Auto-play</button>
+              </div>
+              <div class="st-say" id="stSay"></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="stOpLbl">Operation</div><div class="seg" id="stOp"><button data-v="conv" class="on" data-i18n="stConv">convolution</button><button data-v="max" data-i18n="stMax">max pool</button><button data-v="avg" data-i18n="stAvg">average pool</button></div></div>
+              <div class="cols cols-2 tight">
+                <div><div class="panel-title" data-i18n="stNLbl">Input size n</div><div class="seg" id="stN"><button data-v="4">4</button><button data-v="5" class="on">5</button><button data-v="6">6</button><button data-v="7">7</button></div></div>
+                <div><div class="panel-title" data-i18n="stKLbl">Kernel k</div><div class="seg" id="stK"><button data-v="2">2</button><button data-v="3" class="on">3</button></div></div>
+                <div><div class="panel-title" data-i18n="stSLbl">Stride s</div><div class="seg" id="stSs"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+                <div><div class="panel-title" data-i18n="stPLbl">Padding p</div><div class="seg" id="stP"><button data-v="0" class="on">0</button><button data-v="1">1</button><button data-v="2">2</button></div></div>
+              </div>
+              <div><div class="panel-title" data-i18n="stValsLbl">Numbers in the input</div><div class="seg" id="stVals"><button data-v="idx" class="on" data-i18n="stIdx">1, 2, 3, …</button><button data-v="rand" data-i18n="stRand">random 0–9</button></div></div>
+              <div id="stWrap"><div class="panel-title" data-i18n="stWLbl">Kernel weights</div><div class="seg" id="stW"><button data-v="edge" class="on" data-i18n="stWEdge">edge [1 0 −1]</button><button data-v="ones" data-i18n="stWOnes">all ones</button><button data-v="rand" data-i18n="stWRand">random</button></div></div>
+              <div class="row"><button class="btn small" id="stNew" data-i18n="stNew">🎲 New numbers</button></div>
+              <div class="readouts" id="stRo"></div>
+              <div class="note" data-i18n="stNote">Try these in class: (1) k = 3, p = 1, s = 1 keeps the size (“same” padding). (2) Max pool with k = 2, s = 2 halves it. (3) n = 6, k = 3, s = 2, p = 0: the formula floors 1.5 to 1 and the last column is never seen.</div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simConv">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.2</div>
               <h3 data-i18n="cvTitle">Convolution, position by position</h3>
               <p class="sim-desc" data-i18n="cvDesc">The yellow window slides over the input. At each position, the nine numbers under it are multiplied by the kernel and added up, giving one output pixel. Hover over the output to jump to any position. You can paint on the input, choose a kernel preset or type your own weights, and change stride and padding.</p>
             </div>
-            <span class="badge" id="cvBadge"></span>
+            <span class="badge" id="cvBadge" dir="ltr"></span>
           </div>
           <div class="studio">
             <div class="stage">
@@ -573,10 +641,98 @@
           </div>
         </article>
 
+        <article class="sim reveal" id="simChan">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.3</div>
+              <h3 data-i18n="chTitle">Channels: how a colour image is convolved</h3>
+              <p class="sim-desc" data-i18n="chDesc">Real images have several channels (R, G, B), and deeper layers have dozens. A filter is therefore a <b>stack</b> of kernels, one per input channel. Step through one output number: each channel gives a partial sum, the partial sums and the bias are added, and the result is a single value. Every filter makes one feature map, so the number of filters sets the number of output channels.</p>
+            </div>
+            <span class="badge" id="chBadge" dir="ltr"></span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen ch-screen"><canvas id="chCanvas"></canvas></div>
+              <div class="st-nav">
+                <button class="btn small" id="chPrev" data-i18n="prev">◀ Back</button>
+                <span class="st-count" id="chCount" dir="ltr"></span>
+                <button class="btn primary" id="chNext" data-i18n="next">Next ▶</button>
+                <button class="btn small" id="chPlay" data-i18n="autoplay">Auto-play</button>
+              </div>
+              <div class="st-say" id="chSay"></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="chCinLbl">Input channels C_in</div><div class="seg" id="chCin"><button data-v="1">1 (gray)</button><button data-v="3" class="on">3 (RGB)</button></div></div>
+              <div><div class="panel-title" data-i18n="chCoutLbl">Filters C_out</div><div class="seg" id="chCout"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="4">4</button></div></div>
+              <div><div class="panel-title" data-i18n="chKLbl">Kernel size</div><div class="seg" id="chK"><button data-v="3" class="on">3×3</button><button data-v="1">1×1</button></div></div>
+              <div class="row"><button class="btn small" id="chNew" data-i18n="stNew">🎲 New numbers</button></div>
+              <div class="readouts" id="chRo"></div>
+              <div class="note" data-i18n="chNote">A 3×3 convolution from 64 to 128 channels has (3·3·64 + 1)·128 = 73,856 weights. That is why the channel count, not the image size, decides how big a CNN is.</div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simVol">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.4</div>
+              <h3 data-i18n="volTitle">Feature-map volumes: from an RGB image to 16 feature maps</h3>
+              <p class="sim-desc" data-i18n="volDesc">Inside a CNN every tensor is a volume: height × width × channels. Here a filter bank turns an RGB image into a stack of feature maps. Each filter is k×k×3, covers all three colour channels at once, and produces exactly one feature map. 16 filters give 16 maps, so the output depth equals the number of filters. The yellow window shows the current filter sliding over the input while its map (the front slice) is filled in. Click any map in the strip below to watch that filter.</p>
+            </div>
+            <span class="badge" id="volBadge" dir="ltr"></span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen vol-screen"><canvas id="volCanvas"></canvas></div>
+              <div class="screen vol-strip"><canvas id="volStrip"></canvas></div>
+              <div class="st-say" id="volSay"></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="volInLbl">Input</div><div class="seg seg-col" id="volIn"><button data-v="mnist" data-i18n="volMnist">MNIST digit 28×28×1</button><button data-v="cifar" class="on" data-i18n="volCifar">small photo 32×32×3 (CIFAR size)</button><button data-v="imagenet" data-i18n="volImnet">photo 224×224×3 (ImageNet size)</button></div></div>
+              <div><div class="panel-title" data-i18n="volFLbl">Number of filters</div><div class="seg" id="volF"><button data-v="1">1</button><button data-v="4">4</button><button data-v="8">8</button><button data-v="16" class="on">16</button><button data-v="64">64</button></div></div>
+              <div class="cols cols-2 tight">
+                <div><div class="panel-title" data-i18n="stKLbl">Kernel k</div><div class="seg" id="volK"><button data-v="1">1</button><button data-v="3" class="on">3</button><button data-v="5">5</button></div></div>
+                <div><div class="panel-title" data-i18n="stSLbl">Stride s</div><div class="seg" id="volS"><button data-v="1" class="on">1</button><button data-v="2">2</button></div></div>
+              </div>
+              <div><div class="panel-title" data-i18n="stPLbl">Padding p</div><div class="seg" id="volPad"><button data-v="same" class="on" data-i18n="volSame">same: (k − 1)/2</button><button data-v="valid" data-i18n="volValid">valid: 0</button></div></div>
+              <div class="readouts" id="volRo"></div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simReal">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.5</div>
+              <h3 data-i18n="rlTitle">A real photo through a kernel bank: what a feature map is</h3>
+              <p class="sim-desc" data-i18n="rlDesc">A kernel is nothing more than a small grid of numbers, and a feature map is the image of “how strongly does this pattern appear here?”. Watch the window scan a real photo: at every position the 3×3 pixel values (0–255) are multiplied by the kernel and summed, and that one number becomes one pixel of the feature map on the right. The strip below shows the same photo through eight classic kernels at once. In a CNN these kernels are not designed by hand: they are learned by backpropagation, and the first layer usually ends up with very similar edge and colour detectors.</p>
+            </div>
+            
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen rl-screen"><canvas id="rlCanvas"></canvas></div>
+              <div class="screen rl-gal"><canvas id="rlGal"></canvas></div>
+              <div class="st-say" id="rlSay"></div>
+              <p class="credit" data-i18n="rlCredit">Cat photo: David Corby, edited by Arad, CC BY 2.5, via Wikimedia Commons.</p>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="image">Image</div><div class="seg" id="rlSrc"><button data-v="cat" class="on" data-i18n="rlCat">cat photo</button><button data-v="digit" data-i18n="rlDigit">MNIST-style digit</button><button data-v="upload" data-i18n="rlUpload">your own photo…</button></div><input type="file" id="rlFile" accept="image/*" hidden /></div>
+              <div class="row">
+                <button class="btn primary" id="rlPlay" data-i18n="rlScan">▶ Scan</button>
+                <button class="btn small" id="rlAll" data-i18n="cvAll">Compute all</button>
+              </div>
+              <div class="ctrl"><label><span data-i18n="rlSpeedLbl">scan speed</span><output id="rlSpeedOut"></output></label><input type="range" id="rlSpeed" min="2" max="96" step="2" value="24" /></div>
+              <div class="toggles"><label class="toggle"><input type="checkbox" id="rlRelu" checked /><span data-i18n="applyRelu">apply ReLU to output</span></label></div>
+              <div class="note" data-i18n="rlNote">Hover over the photo or the feature map to inspect any pixel. Without ReLU, blue means a positive response and orange a negative one. With ReLU only the positive evidence survives. Your own photo never leaves your browser.</div>
+            </aside>
+          </div>
+        </article>
+
         <article class="sim reveal" id="simRf">
           <div class="sim-head">
             <div>
-              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.2</div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.6</div>
               <h3 data-i18n="rfTitle">Pooling and the growing receptive field</h3>
               <p class="sim-desc" data-i18n="rfDesc">Here a 1-D cut through a CNN is drawn as rows of units, with the input at the bottom. Hover over any unit to light up every input pixel it can see. Each 3-wide convolution adds 2 to the receptive field, and each 2× pooling doubles the step of every layer after it. Below, a feature map goes through ReLU, then max-pooling and average-pooling.</p>
             </div>
@@ -599,7 +755,7 @@
         <article class="sim reveal" id="simCnn">
           <div class="sim-head">
             <div>
-              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.3</div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.7</div>
               <h3 data-i18n="cnTitle">CNN explainer: train a digit recogniser, then look inside</h3>
               <p class="sim-desc" data-i18n="cnDesc">A real CNN (conv 3×3 ×6 → ReLU → pool → conv 3×3 ×12 → ReLU → pool → dense 10 → softmax, 3,730 weights) trains right here on thousands of digits rendered from fonts with random distortions. Draw a digit and every feature map updates live. Click any map to open its computation below. For a second-layer map you will see all six input channels, each convolved with its own kernel, summed, biased and passed through ReLU.</p>
             </div>
@@ -633,12 +789,119 @@
             </aside>
           </div>
         </article>
-      </section>
 
-      <!-- ================= 7. BEYOND ================= -->
-      <section class="chapter" id="beyond">
+        <article class="sim reveal" id="simPipe">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 6.8</div>
+              <h3 data-i18n="ppTitle">The whole pipeline: from pixels to the loss, and back</h3>
+              <p class="sim-desc" data-i18n="ppDesc">This is the routine every CNN follows, step by step, with the real network from 6.7 (train it there first for meaningful numbers). Forward: convolution, ReLU, pooling, again, flatten, a dense layer, softmax, and the loss. Backward: the gradient of the loss flows back through the same layers to every kernel weight, and the optimiser updates them. The last step answers a common question: is the loss of a CNN different from the loss of an MLP?</p>
+            </div>
+            <span class="badge" data-i18n="ppBadge">same loss as the MLP</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen pp-screen"><canvas id="ppCanvas"></canvas></div>
+              <div class="st-nav">
+                <button class="btn small" id="ppPrev" data-i18n="prev">◀ Back</button>
+                <span class="st-count" id="ppCount" dir="ltr"></span>
+                <button class="btn primary" id="ppNext" data-i18n="next">Next ▶</button>
+                <button class="btn small" id="ppPlay" data-i18n="autoplay">Auto-play</button>
+              </div>
+              <div class="st-say" id="ppSay"></div>
+            </div>
+            <aside class="panel">
+              <div class="row"><button class="btn small" id="ppNew" data-i18n="ppNewBtn">🎲 Another digit</button><button class="btn small" id="ppShift" data-i18n="ppShiftBtn">↔ Shifted digit</button></div>
+              <div class="readouts" id="ppRo"></div>
+              <div><div class="panel-title" data-i18n="cmpTitle">Experiment: MLP vs CNN</div></div>
+              <div class="note" data-i18n="cmpNote">Both models are trained on the same 3,000 shifted, noisy digits (two passes) with the same loss (softmax cross-entropy) and the same optimiser (Adam). The MLP is 784 → 64 → 10 with 50,890 weights; the CNN has 3,730.</div>
+              <div class="row"><button class="btn primary" id="cmpBtn" data-i18n="cmpBtn">▶ Train both</button></div>
+              <div class="readouts" id="cmpRo"></div>
+            </aside>
+          </div>
+        </article>
+
+        </section>
+
+      <!-- ================= 7 · TRANSFER LEARNING ================= -->
+      <section class="chapter" id="transfer">
         <div class="chapter-head reveal">
           <div class="chapter-num">07</div>
+          <div>
+            <div class="kicker" data-i18n="c7tKicker">Standing on the shoulders of pretrained networks</div>
+            <h2 data-i18n="c7tTitle">Transfer learning</h2>
+            <p data-i18n="c7tLead">Training a large CNN from scratch needs a million labelled images and days of GPU time, but most real projects have a few hundred images. Transfer learning starts from a network that someone already trained on a big <b>source</b> dataset such as ImageNet, and reuses what it learned for your <b>target</b> task. This works because the early layers learn generic edge, colour and texture detectors, and the middle layers learn parts and shapes. Only the last layers are specific to the original classes. You remove the old <b>head</b>, attach a new one for your classes, and train it, either with the <b>backbone</b> frozen (feature extraction) or with every layer updated at a small learning rate (fine-tuning).</p>
+          </div>
+        </div>
+        <div class="ideas reveal">
+          <div class="idea"><h4><i>①</i><span data-i18n="c7ti1t">Pretrained features are reusable</span></h4><p data-i18n="c7ti1p">The backbone maps an image to a feature vector. The same vector is useful for many tasks, and the head is just a linear classifier on top of it.</p><div class="math" data-tex="\hat{\mathbf y}=\mathrm{softmax}\big(W_{\text{head}}\,\phi_{\theta}(\mathbf x)+\mathbf b\big)"></div></div>
+          <div class="idea"><h4><i>🔒</i><span data-i18n="c7ti2t">Feature extraction</span></h4><p data-i18n="c7ti2p">Freeze θ and train only the new head. It is fast, needs very little data and cannot overfit the backbone.</p><div class="math" data-tex="\theta\ \text{fixed},\quad W_{\text{head}}\leftarrow W_{\text{head}}-\eta\,\nabla_{W}L"></div></div>
+          <div class="idea"><h4><i>🔧</i><span data-i18n="c7ti3t">Fine-tuning</span></h4><p data-i18n="c7ti3p">Also update the backbone, but with a learning rate about 10× smaller, so that the useful pretrained features are adjusted, not destroyed.</p><div class="math" data-tex="\theta\leftarrow\theta-\tfrac{\eta}{10}\,\nabla_{\theta}L"></div></div>
+        </div>
+
+        <article class="sim reveal" id="simTl">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 7.1</div>
+              <h3 data-i18n="tlTitle">Transfer learning, step by step, with a live experiment</h3>
+              <p class="sim-desc" data-i18n="tlDesc">A real experiment runs in your browser as you press <b>Next</b>. The source task is recognising the 26 letters A–Z from 5,200 images. The target task is recognising the digits 0–9 from only a handful of examples. All images are messy, like real photos: shifted, noisy and sometimes partly covered. You will pretrain, cut off the head, freeze, attach a new head, fine-tune, and finally compare everything with a network trained from scratch on the same few examples. The PyTorch code for each step lights up on the right.</p>
+            </div>
+            <span class="badge" data-i18n="tlBadge">source: letters A–Z → target: digits 0–9</span>
+          </div>
+          <div class="studio">
+            <div class="stage">
+              <div class="screen tl-screen"><canvas id="tlCanvas"></canvas></div>
+              <div class="st-nav">
+                <button class="btn small" id="tlPrev" data-i18n="prev">◀ Back</button>
+                <span class="st-count" id="tlCount" dir="ltr"></span>
+                <button class="btn primary" id="tlNext" data-i18n="next">Next ▶</button>
+                <button class="btn small" id="tlPlay" data-i18n="autoplay">Auto-play</button>
+                <button class="btn small" id="tlAll" data-i18n="tlAllBtn">Run all steps</button>
+              </div>
+              <div class="st-say" id="tlSay"></div>
+              <div class="screen h-md"><canvas id="tlPlot"></canvas></div>
+              <div class="tl-code-wrap"><div class="panel-title" data-i18n="tlCodeLbl">The same steps in PyTorch</div><pre class="tl-code" id="tlCode" dir="ltr"><span data-s="0">import torch, torch.nn as nn, torch.nn.functional as F</span><span data-s="0">from torchvision import models</span><span data-s="1"># 1 · a network pretrained on ImageNet (1.2 M images, 1000 classes)</span><span data-s="1">model = models.resnet18(weights=&quot;IMAGENET1K_V1&quot;)</span><span data-s="2"># 2 · the old head maps 512 features to the 1000 ImageNet classes</span><span data-s="2">print(model.fc)            # Linear(512 → 1000): not useful for us</span><span data-s="3"># 3 · freeze the backbone, then attach a new head for our 10 classes</span><span data-s="3">for p in model.parameters():</span><span data-s="3">    p.requires_grad = False</span><span data-s="3">model.fc = nn.Linear(512, 10)   # new layers are trainable by default</span><span data-s="4"># 4 · feature extraction: only the head is optimised</span><span data-s="4">opt = torch.optim.Adam(model.fc.parameters(), lr=1e-3)</span><span data-s="4,5,6">for x, y in loader:</span><span data-s="4,5,6">    loss = F.cross_entropy(model(x), y)</span><span data-s="4,5,6">    opt.zero_grad(); loss.backward(); opt.step()</span><span data-s="5"># 5 · fine-tuning: unfreeze, and use a smaller rate for the backbone</span><span data-s="5">for p in model.parameters(): p.requires_grad = True</span><span data-s="5">opt = torch.optim.Adam([{&quot;params&quot;: model.fc.parameters(), &quot;lr&quot;: 1e-3},</span><span data-s="5">    {&quot;params&quot;: [p for n, p in model.named_parameters() if not n.startswith(&quot;fc&quot;)], &quot;lr&quot;: 1e-4}])</span><span data-s="6"># 6 · baseline: the same architecture with random weights</span><span data-s="6">scratch = models.resnet18(weights=None, num_classes=10)</span></pre></div>
+            </div>
+            <aside class="panel">
+              <div><div class="panel-title" data-i18n="tlKLbl">Target examples per class</div><div class="seg" id="tlK"><button data-v="3" class="on">3</button><button data-v="10">10</button><button data-v="30">30</button></div></div>
+              <div class="readouts" id="tlRo"></div>
+              <div class="note" data-i18n="tlNote">Change the number of target examples and press Next again. With 3 examples per class the pretrained network wins clearly. With 30 the gap shrinks, and with thousands of target images training from scratch catches up. Transfer learning matters most when labelled data is scarce.</div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="sim reveal" id="simTlWhen">
+          <div class="sim-head">
+            <div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="tlwTag">Guide</span> 7.2</div>
+              <h3 data-i18n="tlwTitle">Which strategy should I use?</h3>
+              <p class="sim-desc" data-i18n="tlwDesc">It depends on two questions: how much labelled target data you have, and how similar it is to the source data the network was pretrained on.</p>
+            </div>
+          </div>
+          <div class="tlw">
+            <div class="tlw-axis tlw-y" data-i18n="tlwSim">similar to the source → different</div>
+            <div class="tlw-grid">
+              <div class="tlw-c c1"><b data-i18n="tlw1t">Small data · similar</b><span data-i18n="tlw1d">Feature extraction. Freeze everything, train only a new linear head. Example: 500 photos of dog breeds with an ImageNet model.</span></div>
+              <div class="tlw-c c2"><b data-i18n="tlw2t">Large data · similar</b><span data-i18n="tlw2d">Fine-tune the whole network with a small learning rate. You have enough data to adjust every layer safely.</span></div>
+              <div class="tlw-c c3"><b data-i18n="tlw3t">Small data · different</b><span data-i18n="tlw3d">The hardest case. Freeze the early layers (generic edges and textures), retrain the later blocks and the head, and use strong data augmentation. Example: X-ray or spectrogram images.</span></div>
+              <div class="tlw-c c4"><b data-i18n="tlw4t">Large data · different</b><span data-i18n="tlw4d">Fine-tune everything, or even train from scratch. Pretrained weights are still a good starting point and usually converge faster.</span></div>
+            </div>
+            <div class="tlw-axis tlw-x" data-i18n="tlwData">little target data → a lot</div>
+          </div>
+          <ul class="tlw-tips">
+            <li data-i18n="tlwT1">Preprocess exactly like the source: the same input size and the same mean and standard deviation (ImageNet: mean 0.485, 0.456, 0.406).</li>
+            <li data-i18n="tlwT2">Train the new head first, then unfreeze. A random head sends large, noisy gradients that can damage the pretrained features.</li>
+            <li data-i18n="tlwT3">Use a backbone learning rate about 10× smaller than the head’s (discriminative learning rates), and watch the validation loss for overfitting.</li>
+            <li data-i18n="tlwT4">Keep BatchNorm layers of a frozen backbone in eval mode, because tiny batches give unreliable statistics.</li>
+            <li data-i18n="tlwT5">The same idea runs modern AI: BERT and GPT are pretrained on text and fine-tuned, and CLIP or DINO features are reused as frozen backbones.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ================= 8. BEYOND ================= -->
+      <section class="chapter" id="beyond">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">08</div>
           <div>
             <div class="kicker" data-i18n="c7Kicker">Sequences and context</div>
             <h2 data-i18n="c7Title">Recurrent networks and attention</h2>
@@ -654,7 +917,7 @@
         <article class="sim reveal" id="simRnn">
           <div class="sim-head">
             <div>
-              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 7.1</div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 8.1</div>
               <h3 data-i18n="rnTitle">Backpropagation through time</h3>
               <p class="sim-desc" data-i18n="rnDesc">An RNN unrolled over T steps reads one pulse at t = 1 followed by noise. The top row shows the hidden state at each step, and the bottom row shows how much of the loss gradient at the last step gets back to each earlier step (log scale). With the gated cell, memory flows through c_t = f·c_{t−1} + …, so the gradient is multiplied by f instead of by w·tanh′.</p>
             </div>
@@ -676,7 +939,7 @@
         <article class="sim reveal" id="simAttn">
           <div class="sim-head">
             <div>
-              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 7.2</div>
+              <div class="sim-tag"><span class="dot"></span><span data-i18n="simLabel">Simulator</span> 8.2</div>
               <h3 data-i18n="atTitle">Self-attention, token by token</h3>
               <p class="sim-desc" data-i18n="atDesc">Click a word to make it the query. Arcs show how much it attends to every other word, and the matrix shows all query–key pairs at once. The right panel draws the 2-D query and key vectors of the current head. Drag any key arrow and watch the attention weights change: the score is just a dot product, scaled and passed through softmax.</p>
             </div>
@@ -702,10 +965,10 @@
         </article>
       </section>
 
-      <!-- ================= 8. MAP ================= -->
+      <!-- ================= 9. MAP ================= -->
       <section class="chapter" id="map">
         <div class="chapter-head reveal">
-          <div class="chapter-num">08</div>
+          <div class="chapter-num">09</div>
           <div>
             <div class="kicker" data-i18n="c8Kicker">Where to go next</div>
             <h2 data-i18n="c8Title">The map of architectures, a cheat sheet and a study path</h2>
@@ -763,7 +1026,7 @@
             <li><b data-i18n="p2t">Write backprop yourself (week 2)</b><span data-i18n="p2d">Build a scalar autograd engine in about 100 lines of Python, as in Andrej Karpathy’s micrograd lecture (“Neural Networks: Zero to Hero”). Then train a 2-layer MLP on the playground datasets and compare with simulator 4.2.</span></li>
             <li><b data-i18n="p3t">Vectorise and use a framework (week 3)</b><span data-i18n="p3d">Rewrite the MLP with NumPy matrices, then with PyTorch (torch.nn, autograd, DataLoader). Train on MNIST and reproduce the gradient check of simulator 3.1 with torch.autograd.gradcheck.</span></li>
             <li><b data-i18n="p4t">Training craft (week 4)</b><span data-i18n="p4d">Learning-rate sweeps, initialisation, BatchNorm, dropout, weight decay and early stopping. Use chapter 5 here and the “Practical methodology” chapter of Goodfellow, Bengio &amp; Courville, Deep Learning.</span></li>
-            <li><b data-i18n="p5t">Convolutional networks (weeks 5–6)</b><span data-i18n="p5d">Stanford CS231n notes on convolution and receptive fields. Then train a small CNN and a ResNet-18 on CIFAR-10, and visualise their filters as in simulator 6.3.</span></li>
+            <li><b data-i18n="p5t">Convolutional networks (weeks 5–6)</b><span data-i18n="p5d">Stanford CS231n notes on convolution and receptive fields. Then train a small CNN and a ResNet-18 on CIFAR-10, and visualise their filters as in simulator 6.7.</span></li>
             <li><b data-i18n="p6t">Sequences and Transformers (weeks 7–8)</b><span data-i18n="p6d">Read Olah’s “Understanding LSTM networks” and Alammar’s “The Illustrated Transformer”, then build a character-level GPT following Karpathy’s “Let’s build GPT”. The online book Dive into Deep Learning (d2l.ai) covers all of it with runnable code.</span></li>
             <li><b data-i18n="p7t">Robustness and trust (next)</b><span data-i18n="p7d">How small input perturbations fool networks, and how adversarial training defends against them. Continue with the Trustworthy ML track on this site.</span></li>
           </ol>
@@ -793,12 +1056,14 @@
   </footer>
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer src="nn.js?v=20261212a"></script>
-  <script defer src="i18n.js?v=20261212a"></script>
-  <script defer src="ui.js?v=20261212a"></script>
-  <script defer src="sims1.js?v=20261212a"></script>
-  <script defer src="sims2.js?v=20261212a"></script>
-  <script defer src="sims3.js?v=20261212a"></script>
-  <script defer src="main.js?v=20261212a"></script>
+  <script defer src="nn.js?v=20261215b"></script>
+  <script defer src="i18n.js?v=20261215b"></script>
+  <script defer src="ui.js?v=20261215b"></script>
+  <script defer src="sims1.js?v=20261215b"></script>
+  <script defer src="sims2.js?v=20261215b"></script>
+  <script defer src="sims3.js?v=20261215b"></script>
+  <script defer src="sims4.js?v=20261215b"></script>
+  <script defer src="sims5.js?v=20261215b"></script>
+  <script defer src="main.js?v=20261215b"></script>
 </body>
 </html>

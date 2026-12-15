@@ -110,3 +110,60 @@ html[lang="fa"] .pl-feats .lbl, html[lang="fa"] .pl-layers .lbl { letter-spacing
   .arch-cards { grid-template-columns: minmax(0, 1fr); }
 }
 .ro small, .panel-title, .ctrl label span { unicode-bidi: plaintext; }
+
+/* ---------- step-by-step lessons (6.1, 6.3, 7.1) ---------- */
+.roadmap.roadmap-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.st-screen { height: 440px; }
+.ch-screen { height: 470px; }
+.tl-screen { height: 330px; }
+.st-screen canvas, .ch-screen canvas, .tl-screen canvas { height: 100%; }
+.st-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 4px; flex-wrap: wrap; }
+.st-count { min-width: 74px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; color: #cfe0ff; font-size: 15px; }
+.st-nav .btn:disabled { opacity: 0.35; cursor: default; }
+.st-say { margin-top: 10px; border: 1px solid #24324c; border-radius: 14px; background: linear-gradient(160deg, #101a30, #0a1224); padding: 14px 18px; min-height: 118px; }
+.st-say .say-t { display: block; font-size: 16px; color: #ffe6a8; margin-bottom: 6px; }
+.st-say p { margin: 0; color: #c9d5ee; font-size: 14.5px; line-height: 1.75; }
+.st-say .say-m { margin-top: 10px; font-size: 16px; color: #e8eefc; overflow-x: auto; direction: ltr; }
+.st-say .say-c { margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #9fb0d0; background: #0b1222; border: 1px solid #1e2b45; border-radius: 10px; padding: 8px 12px; line-height: 1.7; word-break: break-word; text-align: left; }
+.st-say .say-c b { color: #46e4b0; font-size: 15px; }
+.tl-code { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.55; background: #0b1222; border: 1px solid #1e2b45; border-radius: 10px; padding: 10px; overflow-x: auto; white-space: pre; text-align: left; }
+.tl-code span { display: block; color: #4f5f80; transition: color 0.25s, background 0.25s; border-radius: 4px; padding: 0 4px; }
+.tl-code span.on { color: #e8eefc; background: #1b2846; }
+.tlw { display: grid; grid-template-columns: 26px minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px; margin-top: 6px; }
+.tlw-y { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
+.tlw-x { grid-column: 2; text-align: center; }
+.tlw-axis { font-size: 12px; font-weight: 800; color: #7f92b6; letter-spacing: 0.04em; }
+.tlw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tlw-c { border: 1px solid #24324c; border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; background: #0c1426; }
+.tlw-c b { font-size: 15px; }
+.tlw-c span { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+.tlw-c.c1 { border-color: #7798ff66; } .tlw-c.c1 b { color: #9fb6ff; }
+.tlw-c.c2 { border-color: #46e4b066; } .tlw-c.c2 b { color: #7ff0c8; }
+.tlw-c.c3 { border-color: #ff9f4366; } .tlw-c.c3 b { color: #ffbf80; }
+.tlw-c.c4 { border-color: #ff5d9e66; } .tlw-c.c4 b { color: #ff9cc3; }
+.tlw-tips { margin: 16px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; color: #c9d5ee; font-size: 14px; line-height: 1.7; }
+@media (max-width: 1100px) { .roadmap.roadmap-9 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .roadmap.roadmap-9 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-screen { height: 340px; } .ch-screen { height: 420px; } .tl-screen { height: 280px; }
+  .tlw-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.tl-code-wrap { margin-top: 12px; }
+.tl-code { font-size: 12px; }
+.panel .panel-title + .seg, .panel .panel-title + .kgrid, .panel .panel-title + pre { margin-top: 10px; }
+.st-nav { direction: ltr; }
+
+/* ---------- dropout, volumes, real photo, pipeline ---------- */
+.dr-screen { height: 380px; }
+.vol-screen { height: 420px; }
+.vol-strip { height: 74px; margin-top: 10px; }
+.rl-screen { height: 380px; }
+.rl-gal { height: 132px; margin-top: 10px; }
+.pp-screen { height: 400px; }
+.dr-screen canvas, .vol-screen canvas, .vol-strip canvas, .rl-screen canvas, .rl-gal canvas, .pp-screen canvas { height: 100%; }
+.vol-strip canvas, .rl-gal canvas { cursor: pointer; }
+#rlCanvas { cursor: crosshair; }
+.credit { margin: 8px 2px 0; font-size: 11.5px; color: #6c7c9a; }
+@media (max-width: 760px) {
+  .vol-screen { height: 330px; } .rl-screen { height: 300px; } .pp-screen { height: 340px; } .dr-screen { height: 330px; } .rl-gal { height: 100px; }
+}

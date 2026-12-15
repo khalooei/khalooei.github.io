@@ -639,4 +639,6 @@
     P.forEach((col, l) => col.forEach(([x, y], j) => { const v = 0.5 + 0.5 * Math.sin(tt * 1.1 + l * 1.3 + j * 0.8); dot(c, x, y, 6, rgba(CLASS(v), 0.55), 'rgba(160,190,255,.25)'); }));
   });
   tickers.push(() => { if (heroV.visible) heroV.dirty = true; });
+  window.NNDigits = { renderDigit };
+  window.NNCnn = { CX };
 })();

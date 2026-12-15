@@ -41,7 +41,7 @@
   document.querySelectorAll('.reveal').forEach((el) => rio.observe(el));
 
   /* ---------------------------- floating guide (previous / next simulator) */
-  const STOPS = ['simNeuron', 'simAct', 'simFit', 'simOpt', 'simGraph', 'simBp', 'simWarp', 'simPlay', 'simUat', 'simSoftmax', 'simDepth', 'simReg', 'simConv', 'simRf', 'simCnn', 'simRnn', 'simAttn', 'simCheat', 'simPath'];
+  const STOPS = ['simNeuron', 'simAct', 'simFit', 'simOpt', 'simGraph', 'simBp', 'simWarp', 'simPlay', 'simUat', 'simSoftmax', 'simDepth', 'simReg', 'simDrop', 'simStep', 'simConv', 'simChan', 'simVol', 'simReal', 'simRf', 'simCnn', 'simPipe', 'simTl', 'simTlWhen', 'simRnn', 'simAttn', 'simCheat', 'simPath'];
   const snDots = [...document.querySelectorAll('#snItems a')];
   const stopNum = (id) => { const m = /(\d+\.\d+)/.exec($(id).querySelector('.sim-tag').textContent); return m ? m[1] : '★'; };
   const stopLabel = (id) => `${stopNum(id)} · ${$(id).querySelector('h3').textContent.trim()}`;
